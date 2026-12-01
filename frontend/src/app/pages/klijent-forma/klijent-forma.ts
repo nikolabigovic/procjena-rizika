@@ -1,4 +1,4 @@
-import {Component, inject, signal} from '@angular/core';
+import {Component, inject, OnInit, signal} from '@angular/core';
 import {ActivatedRoute, Router, RouterLink} from '@angular/router';
 import {FormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
 import {KlijentService} from '../../core/klijent/klijent';
@@ -11,14 +11,18 @@ import {forkJoin} from 'rxjs';
   imports: [RouterLink, ReactiveFormsModule, ReactiveFormsModule],
   templateUrl: './klijent-forma.html',
 })
-export class KlijentForma {
+export class KlijentForma implements OnInit {
   private fb = inject(FormBuilder);
   private klijentService = inject(KlijentService);
   private router = inject(Router);
   greska = signal<string | null>("")
   private fizickoLiceService = inject(FizickoLice)
   statusi = STATUSI_FIZICKOG_LICA;
+
+
   private route = inject(ActivatedRoute);
+
+  public id: number | null = null;
 
   private napraviLice() {
     return this.fb.group({
@@ -49,6 +53,7 @@ export class KlijentForma {
   sacuvaj() {
     const v = this.form.getRawValue();
 
+
     const klijent: KlijentPravnoLiceRequest = {
       naziv: v.naziv ?? '',
       sjediste: v.sjediste ?? '',
@@ -62,10 +67,18 @@ export class KlijentForma {
       datumUPO: v.datumUPO || null,
       resident: v.resident ?? true
     };
+    if(this.id){
+
+      this.klijentService.update(this.id, klijent).subscribe({
+        next: (klijent) => this.sacuvajLica(klijent.id),
+        error:(greska) => this.greska.set("Doslo je do greske u update-u")
+      })
+    }
+    else{
     this.klijentService.create(klijent).subscribe({
       next: (sacuvan) => this.sacuvajLica(sacuvan.id),
       error: () => this.greska.set('Greška pri čuvanju klijenta.'),
-    });
+    });}
   }
 
   dodajLice() {
@@ -102,6 +115,23 @@ export class KlijentForma {
       error: () => this.greska.set('Klijent je sačuvan, ali fizička lica nisu. Provjerite matične brojeve.'),
     });
 
+  }
+
+  ngOnInit() {
+    if(this.route.snapshot.paramMap.get('id')){
+      this.id=Number(this.route.snapshot.paramMap.get('id'));
+
+      this.form.controls.fizickaLica.clear(); //prazni polja za fizicka lica
+
+      this.form.controls.pib.disable();//pib se ne mjenja!
+
+      this.klijentService.getById(this.id).subscribe({
+        next: (klijent) =>
+          this.form.patchValue(klijent),
+        error:(greska)=>this.greska.set('Greska pri ucitavanju zeljenog klijenta'),
+      })
+
+    }
   }
 
 }
