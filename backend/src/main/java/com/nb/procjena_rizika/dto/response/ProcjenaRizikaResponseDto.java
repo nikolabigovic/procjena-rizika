@@ -19,7 +19,7 @@ public class ProcjenaRizikaResponseDto {
     private String klijentPravnoLiceNaziv;
 
     private Integer korisnikKreatorId;
-    private String korisnikKreatorUsername;
+    private String korisnikKreatorImeIPrezime;
 
     private List<IndikatorOcjenaResponseDto> ocjene;
 

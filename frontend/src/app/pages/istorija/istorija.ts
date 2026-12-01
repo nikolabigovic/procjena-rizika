@@ -4,10 +4,11 @@ import {Procjena} from '../../core/procjena/procjena';
 import {ProcjenaRizikaResponse} from '../../core/procjena/procjena.models';
 
 import {DatePipe, DecimalPipe} from '@angular/common';
+import {RouterLink} from '@angular/router';
 
 @Component({
   selector: 'app-istorija',
-  imports: [ DecimalPipe, DatePipe],
+  imports: [ DecimalPipe, DatePipe, RouterLink],
   templateUrl: './istorija.html',
 })
 export class Istorija implements OnInit {

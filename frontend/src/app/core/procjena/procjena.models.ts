@@ -33,7 +33,7 @@ export interface ProcjenaRizikaResponse{
   klijentPravnoLiceNaziv: string;
 
   korisnikKreatorId: number;
-  korisnikKreatorUsername: string;
+  korisnikKreatorImeIPrezime: string;
 
   ocjene: IndikatorOcjenaResponse[];
 
