@@ -25,4 +25,8 @@ export class Procjena {
   getById(id:number): Observable<ProcjenaRizikaResponse> {
     return this.http.get<ProcjenaRizikaResponse>(`${environment.apiUrl}/pr/${id}`);
   }
+
+  getPoslednjeByKlijentId(klijentId: number): Observable<ProcjenaRizikaResponse[]>{
+    return this.http.get<ProcjenaRizikaResponse[]>(`${environment.apiUrl}/pr/kl/${klijentId}`);
+  }
 }

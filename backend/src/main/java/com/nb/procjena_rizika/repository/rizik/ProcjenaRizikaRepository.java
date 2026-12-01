@@ -5,6 +5,7 @@ import com.nb.procjena_rizika.model.korisnik.Firma;
 import com.nb.procjena_rizika.model.korisnik.Korisnik;
 import com.nb.procjena_rizika.model.rizik.ProcjenaRizika;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.security.core.parameters.P;
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDate;
@@ -20,6 +21,7 @@ public interface ProcjenaRizikaRepository extends JpaRepository<ProcjenaRizika, 
     List<ProcjenaRizika> findByKorisnikKreatorId(Integer kreatorId);
 
     List<ProcjenaRizika> findByKlijentPravnoLiceId(Integer klijentPravnoLiceId);
+    List<ProcjenaRizika> findByKlijentPravnoLiceIdAndKlijentPravnoLiceFirmaIdOrderByDatumProcjeneDesc(Integer klijentPravnoLiceId, Integer firmaId);
 
     List<ProcjenaRizika> findByNivoRizikaId(Integer nivoRizikaId);
 

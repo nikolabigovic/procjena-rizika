@@ -93,9 +93,27 @@ public class ProcjenaRizikaService {
         return procjenaRizikaRepository.findByKorisnikKreatorId(korisnik).stream().map(procjenaRizikaMapper::toResponse).toList();
     }
 
-    public List<ProcjenaRizikaResponseDto> findByKlijent(Integer klijent) {
-        return procjenaRizikaRepository.findByKlijentPravnoLiceId(klijent).stream().map(procjenaRizikaMapper::toResponse).toList();
+
+
+
+
+
+    public List<ProcjenaRizikaResponseDto> findByKlijentPravnoLiceIdAndKlijentPravnoLiceFirmaId(Integer klijentPravnoLiceId, Integer firmaId) {
+        return procjenaRizikaRepository.findByKlijentPravnoLiceIdAndKlijentPravnoLiceFirmaIdOrderByDatumProcjeneDesc(klijentPravnoLiceId,firmaId).stream().map(procjenaRizikaMapper::toResponse).toList();
     }
+
+
+    public List<ProcjenaRizikaResponseDto> findByKlijent(Integer klijentPravnoLiceId) {
+        return findByKlijentPravnoLiceIdAndKlijentPravnoLiceFirmaId(klijentPravnoLiceId,trenutniKorisnikService.getFirma().getId());
+    }
+
+
+
+
+
+
+
+
 
     public List<ProcjenaRizikaResponseDto> findByNivoRizikaId(Integer nivoRizikaId) {
         return procjenaRizikaRepository.findByNivoRizikaId(nivoRizikaId).stream().map(procjenaRizikaMapper::toResponse).toList();

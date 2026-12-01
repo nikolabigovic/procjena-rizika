@@ -30,6 +30,7 @@ export const routes: Routes = [
       { path: 'izlozenost', component: Izlozenost, data: { naslov: 'Ukupna izloženost obveznika' } },
       { path: 'admin', component: Admin, data: { naslov: 'Administracija' } },
       {path: 'procjena/prikaz/:id', component: ProcjenaPojedinacniPrikaz, data: { naslov: 'Pregled procjene' } },
+      {path: 'klijenti/:id/procjene', component: Istorija, data: { naslov: 'Istorija procjena klijenta' } },
     ],
   },
   { path: '**', redirectTo: '' },
