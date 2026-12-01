@@ -1,5 +1,5 @@
 import {Component, inject, signal} from '@angular/core';
-import {Router, RouterLink} from '@angular/router';
+import {ActivatedRoute, Router, RouterLink} from '@angular/router';
 import {FormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
 import {KlijentService} from '../../core/klijent/klijent';
 import {KlijentPravnoLiceRequest, STATUSI_FIZICKOG_LICA} from '../../core/klijent/klijent.models';
@@ -18,6 +18,7 @@ export class KlijentForma {
   greska = signal<string | null>("")
   private fizickoLiceService = inject(FizickoLice)
   statusi = STATUSI_FIZICKOG_LICA;
+  private route = inject(ActivatedRoute);
 
   private napraviLice() {
     return this.fb.group({

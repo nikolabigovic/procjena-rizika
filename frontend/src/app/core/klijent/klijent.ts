@@ -16,5 +16,13 @@ export class KlijentService {
     return this.http.post<KlijentPravnoLice> (this.url ,klijentPravnoLiceRequest);
   }
 
+  getById(id:number): Observable<KlijentPravnoLice> {
+    return this.http.get<KlijentPravnoLice>(`${this.url}/${id}`);
+  }
+
+  update(id:number, klijent: KlijentPravnoLiceRequest): Observable<KlijentPravnoLice> {
+    return this.http.put<KlijentPravnoLice>(`${this.url}/${id}`,klijent);
+  }
+
 
 }

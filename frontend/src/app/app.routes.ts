@@ -32,6 +32,7 @@ export const routes: Routes = [
       { path: 'admin', component: Admin,canActivate:[adminGuard], data: { naslov: 'Administracija' } },
       {path: 'procjena/prikaz/:id', component: ProcjenaPojedinacniPrikaz, data: { naslov: 'Pregled procjene' } },
       {path: 'klijenti/:id/procjene', component: Istorija, data: { naslov: 'Istorija procjena klijenta' } },
+      {path: 'klijenti/:id/edit',component: KlijentForma,data: { naslov: 'Editovanje Klijenta' } },
     ],
   },
   { path: '**', redirectTo: '' },
