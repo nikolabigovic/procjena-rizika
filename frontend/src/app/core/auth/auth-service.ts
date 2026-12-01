@@ -2,7 +2,7 @@ import { Service, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import {JwtResponse, LoginRequest, RegisterRequest} from './auth.models';
+import {JwtResponse, KorisnikBannerInfo, LoginRequest, RegisterRequest} from './auth.models';
 
 @Service()
 export class AuthService {
@@ -36,6 +36,11 @@ export class AuthService {
 
   logout(): void {
     localStorage.removeItem(this.TOKEN_KEY);
+  }
+
+  getBannerInfo():Observable<KorisnikBannerInfo>{
+    return this.http
+      .get<KorisnikBannerInfo>(`${environment.apiUrl}/korisnik/me`);
   }
 
 

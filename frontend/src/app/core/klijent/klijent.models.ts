@@ -52,6 +52,8 @@ export interface KlijentFizickoLiceResponse {
 
 }
 
+
+
 export const STATUSI_FIZICKOG_LICA = [
   { id: 1, naziv: 'Stvarni vlasnik' },
   { id: 2, naziv: 'Direktor' },

@@ -3,9 +3,12 @@ package com.nb.procjena_rizika.controller.korisnik;
 
 import com.nb.procjena_rizika.dto.request.KorisnikRequestDto;
 import com.nb.procjena_rizika.dto.response.KorisnikResponseDto;
+import com.nb.procjena_rizika.mapper.KorisnikMapper;
+import com.nb.procjena_rizika.service.klijent.TrenutniKorisnikService;
 import com.nb.procjena_rizika.service.korisnik.KorisnikService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.apache.coyote.Response;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -19,6 +22,8 @@ public class KorisnikController {
 
 
     private final KorisnikService korisnikService;
+    private final TrenutniKorisnikService trenutniKorisnikService;
+    private final KorisnikMapper korisnikMapper;
     //create
     @PostMapping
     public ResponseEntity<KorisnikResponseDto> create(@Valid @RequestBody  KorisnikRequestDto korisnik) {
@@ -30,6 +35,12 @@ public class KorisnikController {
     @GetMapping("/{id}")
     public ResponseEntity<KorisnikResponseDto> findById(@PathVariable Integer id) {
         return ResponseEntity.ok(korisnikService.findById(id));
+    }
+
+    @GetMapping("/me")
+    public ResponseEntity<KorisnikResponseDto> findMe(){
+        KorisnikResponseDto response = korisnikMapper.toResponse(trenutniKorisnikService.getKorisnik()); //vraca response dto trenutno uglovanog korisnika sa rolom
+        return ResponseEntity.ok(response);
     }
 
     @GetMapping("/byname/{ime}")
