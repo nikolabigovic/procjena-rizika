@@ -42,21 +42,22 @@ public class KorisnikController {
         KorisnikResponseDto response = korisnikMapper.toResponse(trenutniKorisnikService.getKorisnik()); //vraca response dto trenutno uglovanog korisnika sa rolom
         return ResponseEntity.ok(response);
     }
+//TRENUTNO SE NE KORISTE ENDPOINTI A NISU OSIGURANI
 
-    @GetMapping("/byname/{ime}")
-    public ResponseEntity<List<KorisnikResponseDto>> findByName(@PathVariable String ime) {
-        return ResponseEntity.ok(korisnikService.findByIme(ime));
-    }
-
-    @GetMapping("/byusername/{username}")
-    public ResponseEntity<KorisnikResponseDto> findByUsername(@PathVariable String username) {
-        return ResponseEntity.ok(korisnikService.findByUsername(username));
-    }
-
-    @GetMapping("/all")
-    public ResponseEntity<List<KorisnikResponseDto>> findAll() {
-        return ResponseEntity.ok(korisnikService.findAll());
-    }
+//    @GetMapping("/byname/{ime}")
+//    public ResponseEntity<List<KorisnikResponseDto>> findByName(@PathVariable String ime) {
+//        return ResponseEntity.ok(korisnikService.findByIme(ime));
+//    }
+//
+//    @GetMapping("/byusername/{username}")
+//    public ResponseEntity<KorisnikResponseDto> findByUsername(@PathVariable String username) {
+//        return ResponseEntity.ok(korisnikService.findByUsername(username));
+//    }
+//
+//    @GetMapping("/all")
+//    public ResponseEntity<List<KorisnikResponseDto>> findAll() {
+//        return ResponseEntity.ok(korisnikService.findAll());
+//    }
 
     //update
 

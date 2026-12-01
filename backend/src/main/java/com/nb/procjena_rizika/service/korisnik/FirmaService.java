@@ -34,8 +34,12 @@ public class FirmaService {
     //read
 
     public FirmaResponseDto findById(Integer id) {
-        Firma firma = repository.findById (id).orElseThrow();
-        return mapper.toResponse(firma);
+        if(provjeraVlasnistvaService.nadjiSvog(id)){
+            Firma firma = repository.findById (id).orElseThrow();
+            return mapper.toResponse(firma);
+        }
+        else throw new ProvjeraVlasnistvaException("ne mozes ucitat tudju firmu");
+
 
     }
 

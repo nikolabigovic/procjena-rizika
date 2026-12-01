@@ -35,20 +35,22 @@ public class KlijentPravnoLiceController {
         return ResponseEntity.ok(klijentPravnoLiceService.findAll());
     }
 
-    @GetMapping("/pib/{pib}")
-    public ResponseEntity <KPLResponseDto> getByPib(@PathVariable String pib){
-        return ResponseEntity.ok(klijentPravnoLiceService.findByPib(pib));
-    }
+//TRENUTNO SE NE KORISTE ENDPOINTI A NISU OSIGURANI
 
-    @GetMapping ("/sjediste/{sjediste}")
-    public ResponseEntity<List<KPLResponseDto>> getBySjediste(@PathVariable String sjediste){
-        return ResponseEntity.ok(klijentPravnoLiceService.findBySjediste(sjediste));
-    }
-
-    @GetMapping("/sifra/{sifra}")
-    public ResponseEntity<List<KPLResponseDto>> getBySifra(@PathVariable String sifra){
-        return ResponseEntity.ok(klijentPravnoLiceService.findBySifraDjelatnosti(sifra));
-    }
+//    @GetMapping("/pib/{pib}")
+//    public ResponseEntity <KPLResponseDto> getByPib(@PathVariable String pib){
+//        return ResponseEntity.ok(klijentPravnoLiceService.findByPib(pib));
+//    }
+//
+//    @GetMapping ("/sjediste/{sjediste}")
+//    public ResponseEntity<List<KPLResponseDto>> getBySjediste(@PathVariable String sjediste){
+//        return ResponseEntity.ok(klijentPravnoLiceService.findBySjediste(sjediste));
+//    }
+//
+//    @GetMapping("/sifra/{sifra}")
+//    public ResponseEntity<List<KPLResponseDto>> getBySifra(@PathVariable String sifra){
+//        return ResponseEntity.ok(klijentPravnoLiceService.findBySifraDjelatnosti(sifra));
+//    }
 
 
 

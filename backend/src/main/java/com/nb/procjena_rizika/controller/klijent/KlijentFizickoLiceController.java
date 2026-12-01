@@ -33,23 +33,25 @@ public class KlijentFizickoLiceController {
         return ResponseEntity.ok(klijentFizickoLiceService.findById(id));
     }
 
-    @GetMapping("/jmbg/{jmbg}")
 
-    public ResponseEntity<KFLResponseDto> getByJmbg(@PathVariable String jmbg) {
-        return ResponseEntity.ok(klijentFizickoLiceService.findByMaticniBr(jmbg));
-    }
-
-    @GetMapping("/ime/{ime}")
-    public ResponseEntity <List<KFLResponseDto>> getByIme(@PathVariable String ime) {
-        List<KFLResponseDto> lista= klijentFizickoLiceService.findByIme(ime);
-        return ResponseEntity.ok(lista);
-    }
-
-    @GetMapping("/prezime/{prezime}")
-    public ResponseEntity< List<KFLResponseDto>> getByPrezime(@PathVariable String prezime) {
-        List<KFLResponseDto> lista= klijentFizickoLiceService.findByPrezime(prezime);
-        return ResponseEntity.ok(lista);
-    }
+//TRENUTNO SE NE KORISTE ENDPOINTI A NISU OSIGURANI
+//    @GetMapping("/jmbg/{jmbg}")
+//
+//    public ResponseEntity<KFLResponseDto> getByJmbg(@PathVariable String jmbg) {
+//        return ResponseEntity.ok(klijentFizickoLiceService.findByMaticniBr(jmbg));
+//    }
+//
+//    @GetMapping("/ime/{ime}")
+//    public ResponseEntity <List<KFLResponseDto>> getByIme(@PathVariable String ime) {
+//        List<KFLResponseDto> lista= klijentFizickoLiceService.findByIme(ime);
+//        return ResponseEntity.ok(lista);
+//    }
+//
+//    @GetMapping("/prezime/{prezime}")
+//    public ResponseEntity< List<KFLResponseDto>> getByPrezime(@PathVariable String prezime) {
+//        List<KFLResponseDto> lista= klijentFizickoLiceService.findByPrezime(prezime);
+//        return ResponseEntity.ok(lista);
+//    }
 
 
 

@@ -19,7 +19,7 @@ import java.util.Date;
 @Service
 public class JwtService {
 
-//    private final String SECRET = "5f090c21d7de7b2b5c33695b1a07233186ee39c3c4281119903bcf3221aec2b3";
+
 
     @Value("${jwt.secret}")
     String jwtSecret;
