@@ -1,0 +1,37 @@
+/* Osnovni podaci procjene: mreža natpis + vrijednost */
+.meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+.meta div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.meta small {
+  font-size: 12px;
+  font-weight: 500;
+  color: #5f6368;
+}
+.meta span {
+  font-size: 15px;
+}
+
+/* Uske kolone u tabeli ocjena */
+.rb {
+  width: 48px;
+  color: #5f6368;
+}
+.oc {
+  width: 100px;
+  text-align: center;
+}
+
+/* Obrazloženje: čuva redove kako ih je korisnik unio */
+.obr {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-line;
+}

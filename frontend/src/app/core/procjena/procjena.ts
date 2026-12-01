@@ -21,4 +21,12 @@ export class Procjena {
   getDashboard(): Observable<IzlozenostDashboard> {
     return this.http.get<IzlozenostDashboard>(`${environment.apiUrl}/izlozenost/dashboard`);
   }
+
+  getById(id:number): Observable<ProcjenaRizikaResponse> {
+    return this.http.get<ProcjenaRizikaResponse>(`${environment.apiUrl}/pr/${id}`);
+  }
+
+  getPoslednjeByKlijentId(klijentId: number): Observable<ProcjenaRizikaResponse[]>{
+    return this.http.get<ProcjenaRizikaResponse[]>(`${environment.apiUrl}/pr/kl/${klijentId}`);
+  }
 }

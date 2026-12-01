@@ -34,3 +34,8 @@ export interface JwtResponse {
   refreshToken: string;
 }
 
+export interface KorisnikBannerInfo{
+  username: string;
+  roleNaziv: string;
+}
+

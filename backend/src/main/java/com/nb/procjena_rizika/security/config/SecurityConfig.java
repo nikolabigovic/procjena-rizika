@@ -42,6 +42,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.POST,"/api/korisnik").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.POST, "/api/firma").denyAll()
+                        .requestMatchers(HttpMethod.PUT, "/api/pr/**").authenticated()
 
                         .requestMatchers("/api/auth/**").permitAll()
                         .requestMatchers("/error").permitAll()

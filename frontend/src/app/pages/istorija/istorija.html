@@ -15,7 +15,8 @@
         <td>{{p.posljedica | number: '1.2-2'}}</td>
         <td>{{p.ukupniRizik | number: '1.2-2'}}</td>
         <td><span class="chip c{{p.nivoRizikaId}}"> {{p.nivoRizikaNaziv}}</span></td>
-        <td>{{p.korisnikKreatorUsername}}</td>
+        <td>{{p.korisnikKreatorImeIPrezime}}</td>
+       <td > <a class="act" routerLink="/procjena/prikaz/{{p.id}}">Prikazi</a></td>
       </tr>
       } @empty {
       <tr><td colspan="8">Nema procjena.</td></tr>

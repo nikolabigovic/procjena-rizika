@@ -10,8 +10,9 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+//TRENUTNO SE NE KORISTE ENDPOINTI A NISU OSIGURANI
 
-@RestController
+//@RestController
 @RequestMapping("/api/pr/{procjena_id}/ocjena")
 @RequiredArgsConstructor
 public class IndikatorOcjenaController {

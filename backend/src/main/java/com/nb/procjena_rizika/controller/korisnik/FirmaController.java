@@ -27,33 +27,34 @@ public class FirmaController {
     }
 
 
-    @GetMapping("/all")
-    public ResponseEntity<List<FirmaResponseDto>> getAll(){
-        return ResponseEntity.ok(firmaService.findAll());
-    }
+//    @GetMapping("/all")
+//    public ResponseEntity<List<FirmaResponseDto>> getAll(){
+//        return ResponseEntity.ok(firmaService.findAll());
+//    }
 
     @GetMapping("/{id}")
     public ResponseEntity<FirmaResponseDto> findById(@PathVariable Integer id){
         return ResponseEntity.ok(firmaService.findById(id));
     }
+//TRENUTNO SE NE KORISTE ENDPOINTI A NISU OSIGURANI
 
-    @GetMapping("/pib/{pib}")
-    public ResponseEntity<FirmaResponseDto> findByPib(@PathVariable String pib){
-        return ResponseEntity.ok(firmaService.findByPib(pib));
-    }
-
-    @GetMapping("/naziv/{naziv}")
-    public ResponseEntity<List<FirmaResponseDto>> findByNaziv(@PathVariable String naziv){
-        return ResponseEntity.ok(firmaService.findByNaziv(naziv));
-    }
-    @GetMapping("/sjediste/{sjediste}")
-    public ResponseEntity<List<FirmaResponseDto>> findBySjediste(@PathVariable String sjediste){
-        return ResponseEntity.ok(firmaService.findBySjediste(sjediste));
-    }
-    @GetMapping("/sifra/{sifra}")
-    public ResponseEntity<List<FirmaResponseDto>> findBySifraDjelatnosti(@PathVariable String sifra){
-        return ResponseEntity.ok(firmaService.findBySifraDjelatnosti(sifra));
-    }
+//    @GetMapping("/pib/{pib}")
+//    public ResponseEntity<FirmaResponseDto> findByPib(@PathVariable String pib){
+//        return ResponseEntity.ok(firmaService.findByPib(pib));
+//    }
+//
+//    @GetMapping("/naziv/{naziv}")
+//    public ResponseEntity<List<FirmaResponseDto>> findByNaziv(@PathVariable String naziv){
+//        return ResponseEntity.ok(firmaService.findByNaziv(naziv));
+//    }
+//    @GetMapping("/sjediste/{sjediste}")
+//    public ResponseEntity<List<FirmaResponseDto>> findBySjediste(@PathVariable String sjediste){
+//        return ResponseEntity.ok(firmaService.findBySjediste(sjediste));
+//    }
+//    @GetMapping("/sifra/{sifra}")
+//    public ResponseEntity<List<FirmaResponseDto>> findBySifraDjelatnosti(@PathVariable String sifra){
+//        return ResponseEntity.ok(firmaService.findBySifraDjelatnosti(sifra));
+//    }
 
 
 

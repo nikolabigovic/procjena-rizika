@@ -36,7 +36,8 @@
           <td>{{ k.sifraDjelatnosti }}</td>
           <td><span class="chip c{{k.nivoRizikaId}}">{{k.nivoRizikaNaziv}}</span></td>
           <td>{{k.datumNaredneProcjene | date:'dd.MM.yyyy'}}</td>
-          <td><a class="act" routerLink="/klijenti/novi">Uredi</a></td>
+          <td><a class="act" routerLink="/klijenti/{{k.id}}/edit">Uredi</a></td>
+          <td><a class="act" routerLink="/klijenti/{{k.id}}/procjene">Prikazi procjene</a></td>
         </tr>
         } @empty {
         <tr><td colspan="6">Nema klijenata.</td></tr>

@@ -3,6 +3,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter, map, startWith } from 'rxjs';
 import { AuthService } from '../core/auth/auth-service';
+import {environment} from '../../environments/environment';
 
 @Component({
   selector: 'app-shell',
@@ -31,4 +32,10 @@ export class Shell {
     ),
     { initialValue: '' },
   );
+
+  protected readonly bannerInfo=toSignal(
+    this.authService.getBannerInfo(
+
+    )
+  )
 }
