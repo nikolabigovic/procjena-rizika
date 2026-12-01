@@ -1,0 +1,85 @@
+@if (greska()) {
+  <p class="note">{{ greska() }}</p>
+}
+
+@if (procjena(); as p) {
+  <!-- 1. Zaglavlje: klijent, nivo rizika i osnovni podaci -->
+  <div class="card p">
+    <div class="hd">
+      <h2>{{ p.klijentPravnoLiceNaziv }}</h2>
+      <span class="chip c{{ p.nivoRizikaId }}">{{ p.nivoRizikaNaziv }}</span>
+    </div>
+
+    <div class="meta">
+      <div>
+        <small>Datum procjene</small>
+        <span>{{ p.datumProcjene | date: 'dd.MM.yyyy' }}</span>
+      </div>
+      <div>
+        <small>Datum naredne procjene</small>
+        <span>{{ p.datumNaredneProcjene | date: 'dd.MM.yyyy' }}</span>
+      </div>
+      <div>
+        <small>Procjenu izradio</small>
+        <span>{{ p.korisnikKreatorImeIPrezime }}</span>
+      </div>
+      <div>
+        <small>Način određivanja rizika</small>
+        <span>{{ p.automatskiRizik ? 'Automatski rizik' : 'Izračunat iz ocjena' }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Rezultati -->
+  <div class="kpis">
+    <div class="kpi raised">
+      <small>Prijetnja</small>
+      <b>{{ p.prijetnja | number: '1.2-2' }}</b>
+    </div>
+    <div class="kpi raised">
+      <small>Ranjivost</small>
+      <b>{{ p.ranjivost | number: '1.2-2' }}</b>
+    </div>
+    <div class="kpi raised">
+      <small>Posljedica</small>
+      <b>{{ p.posljedica | number: '1.2-2' }}</b>
+    </div>
+    <div class="kpi raised">
+      <small>Ukupni rizik</small>
+      <b>{{ p.ukupniRizik | number: '1.2-2' }}</b>
+    </div>
+  </div>
+
+  <!-- 3. Ocjene po indikatorima -->
+  <div class="card">
+    <h2 class="h">Ocjene po indikatorima rizika</h2>
+    <div class="scroll">
+      <table class="tbl">
+        <thead>
+          <tr><th class="rb">#</th><th>Indikator rizika</th><th class="oc">Ocjena</th></tr>
+        </thead>
+        <tbody>
+          @for (o of p.ocjene; track o.id; let i = $index) {
+            <tr>
+              <td class="rb">{{ i + 1 }}</td>
+              <td>{{ o.indikatorRizikaNaziv }}</td>
+              <td class="oc">{{ o.ocjena }}</td>
+            </tr>
+          } @empty {
+            <tr><td colspan="3" class="empty">Nema ocjena za ovu procjenu.</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 4. Obrazloženje -->
+  <div class="card p">
+    <h2>Obrazloženje</h2>
+    <p class="obr">{{ p.obrazlozenje || 'Nije uneseno obrazloženje.' }}</p>
+  </div>
+
+  <div>
+    <a class="btn o" routerLink="/istorija">Nazad na istoriju</a>
+  </div>
+}
