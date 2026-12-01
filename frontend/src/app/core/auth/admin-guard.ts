@@ -13,7 +13,7 @@ const adminGuard: CanActivateFn = (route, state) => {
       if(korisnik.roleNaziv=="ADMIN"){
         return true
       }
-      else return router.createUrlTree([`${environment.apiUrl}/klijenti`])
+      else return router.createUrlTree([`/klijenti`])
     })
   )
 };
