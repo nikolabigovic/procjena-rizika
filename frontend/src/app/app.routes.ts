@@ -11,6 +11,7 @@ import {authGuard} from './core/auth/auth-guard';
 import {Registracija} from './pages/registracija/registracija';
 import {Pocetna} from './pages/pocetna/pocetna';
 import {ProcjenaPojedinacniPrikaz} from './pages/procjena-pojedinacni-prikaz/procjena-pojedinacni-prikaz';
+import adminGuard from './core/auth/admin-guard';
 
 // Rute služe samo da se može kliktati između ekrana dizajna.
 // `data.naslov` je tekst koji se prikazuje u plavoj gornjoj traci.
@@ -28,7 +29,7 @@ export const routes: Routes = [
       { path: 'procjena/nova', component: NovaProcjena, data: { naslov: 'Nova procjena rizika' } },
       { path: 'istorija', component: Istorija, data: { naslov: 'Istorija procjena' } },
       { path: 'izlozenost', component: Izlozenost, data: { naslov: 'Ukupna izloženost obveznika' } },
-      { path: 'admin', component: Admin, data: { naslov: 'Administracija' } },
+      { path: 'admin', component: Admin,canActivate:[adminGuard], data: { naslov: 'Administracija' } },
       {path: 'procjena/prikaz/:id', component: ProcjenaPojedinacniPrikaz, data: { naslov: 'Pregled procjene' } },
       {path: 'klijenti/:id/procjene', component: Istorija, data: { naslov: 'Istorija procjena klijenta' } },
     ],
