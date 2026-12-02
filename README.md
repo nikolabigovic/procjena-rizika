@@ -48,9 +48,8 @@ Baza: dovoljno je napraviti praznu bazu.
 ```sql
 CREATE DATABASE rizik_db_liquibase CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
 ```
-Tabele i šifarnike (države, šifre djelatnosti, indikatori, težine...) pravi Liquibase pri prvom
-pokretanju backenda. Changelog je u `backend/src/main/resources/liquibase/`, a svaka kasnija promjena
-šeme ide kao novi changeset.
+Tabele i šifarnike pravi Liquibase pri prvom pokretanju backenda. 
+Changelog je u `backend/src/main/resources/liquibase/`.
 
 Backend (treba postaviti `DB_PASSWORD` i `JWT_SECRET`, min. 32 karaktera):
 ```bash
