@@ -65,7 +65,11 @@ public class KorisnikService {
     }
 
     public List<KorisnikResponseDto> findAll(){
-        return repository.findAll().stream().map(korisnikMapper::toResponse).toList();
+        return findAllByFirmaId(trenutniKorisnikService.getFirma().getId());
+    }
+
+    public List<KorisnikResponseDto> findAllByFirmaId(Integer firmaId) {
+        return repository.findAllByFirmaId(firmaId).stream().map(korisnikMapper::toResponse).toList();
     }
 
     //UPDATE

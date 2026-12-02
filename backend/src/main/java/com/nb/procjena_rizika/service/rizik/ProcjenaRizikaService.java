@@ -170,7 +170,36 @@ public class ProcjenaRizikaService {
                     izracunavanjeRizikaService.daLiJeSifraRizicna(sifreDjelatnostiRepository.findBySifra(sifraKlijenta)) ||
                     Boolean.TRUE.equals(procjenaRizikaRequestDto.getAutomatskiRizik())){//ovo boleaan true je tu da bi se null vrijednost shvatala kao false
                 nivoRizika=nivoRizikaRepository.findById(5).orElseThrow();
+                prijetnja=5.0;
+                procjenaRizika.setPrijetnja(prijetnja);
+                Double ukupniRizik2=izracunavanjeRizikaService.izracunavanjeUkupnogRizika(prijetnja,ranjivost,posljedica);
+                procjenaRizika.setUkupniRizik(ukupniRizik2);
                 procjenaRizika.setAutomatskiRizik(true);
+
+                if(izracunavanjeRizikaService.daLiJeSifraRizicna(sifreDjelatnostiRepository.findBySifra(sifraKlijenta))){
+                    if(procjenaRizika.getObrazlozenje()==null){
+                        procjenaRizika.setObrazlozenje("Sifra djelatnosti je rizicna. Prijetnja je automatski setovana na 5. ");
+                    }
+                    else{
+                    procjenaRizika.setObrazlozenje("Sifra djelatnosti je rizicna. Prijetnja je automatski setovana na 5. "+ procjenaRizika.getObrazlozenje());
+                }}
+                else if(klijentFizickoLiceRepository.existsByPravnoLiceIdAndIsPelTrue(klijent.getId())) {
+                    if(procjenaRizika.getObrazlozenje()==null){
+                        procjenaRizika.setObrazlozenje("Fizicka lica unutar preduzeca su politicki aktivna! Prijetnja setovan automatski na 5. " );
+                    }
+                    else{
+                        procjenaRizika.setObrazlozenje("Fizicka lica unutar preduzeca su politicki aktivna! Prijetnja setovan automatski na 5. "+ procjenaRizika.getObrazlozenje());                    }}
+
+                else if (!klijentFizickoLiceRepository.existsByPravnoLiceIdAndStatusId(klijent.getId(),1) ){
+                if(procjenaRizika.getObrazlozenje()==null){
+                    procjenaRizika.setObrazlozenje("Stvarni vlasnik nije poznat! Prijetnja setovan automatski na 5. ");
+                }
+                else{
+                    procjenaRizika.setObrazlozenje("Stvarni vlasnik nije poznat! Prijetnja setovan automatski na 5. "+ procjenaRizika.getObrazlozenje());    }
+
+
+                }
+
             }
 
 
