@@ -37,5 +37,6 @@ export interface JwtResponse {
 export interface KorisnikBannerInfo{
   username: string;
   roleNaziv: string;
+  firmaNaziv: string;
 }
 
