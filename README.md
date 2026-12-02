@@ -33,28 +33,24 @@ označi uz obrazloženje. Procjena se može ispraviti samo u prvih 7 dana.
 
 - Backend: Java 26, Spring Boot 4.1, Spring Security + JWT, Spring Data JPA, MapStruct, Lombok
 - Frontend: Angular 22
-- Baza: MySQL 8
+- Baza: MySQL 8, šema i šifarnici preko Liquibase-a
 
 ```
 backend/    Spring Boot REST API
 frontend/   Angular aplikacija
-database/   schema.sql, seed.sql (šifarnici)
 ```
 
 ## Pokretanje
 
 Potrebni su Java 26, Node.js i MySQL 8.
 
-Baza:
+Baza: dovoljno je napraviti praznu bazu.
 ```sql
-CREATE DATABASE rizik_db CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+CREATE DATABASE rizik_db_liquibase CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
 ```
-```bash
-mysql -u root -p rizik_db < database/schema.sql
-mysql -u root -p rizik_db < database/seed.sql
-```
-Ako koristiš Workbench, prije pokretanja skripti izaberi `rizik_db` kao default schema, jer `schema.sql`
-nema `USE` i briše postojeće tabele.
+Tabele i šifarnike (države, šifre djelatnosti, indikatori, težine...) pravi Liquibase pri prvom
+pokretanju backenda. Changelog je u `backend/src/main/resources/liquibase/`, a svaka kasnija promjena
+šeme ide kao novi changeset.
 
 Backend (treba postaviti `DB_PASSWORD` i `JWT_SECRET`, min. 32 karaktera):
 ```bash
@@ -89,12 +85,14 @@ Radi:
 - izloženost firme: prosječni rizik, broj klijenata sa i bez procjene, visokorizični klijenti, procjene koje uskoro ističu
 - podaci su odvojeni po firmi, a izmjene i brisanje provjeravaju da li zapis pripada firmi korisnika
 
-U toku: izmjena klijenta.
+Izmjena klijenta radi za podatke pravnog lica i dodavanje novih fizičkih lica. Postojeća fizička lica
+se još ne mogu mijenjati kroz formu.
 
 Sljedeće: izmjena procjene, admin panel (sada je samo statični izgled), tabela raspodjele po nivoima
-na izloženosti, izvještaji za štampu, unit testovi, Docker Compose, Liquibase.
+na izloženosti, izvještaji za štampu, fizička lica kao samostalni klijenti, unit testovi, Docker Compose
+i deploy.
 
-Poznati nedostaci: neke pretrage (fizička lica, procjene po korisniku i po nivou rizika) još nisu
-ograničene na firmu.
+Endpointi koje frontend ne koristi, a nisu bili ograničeni na firmu (npr. pretrage fizičkih lica,
+procjene po korisniku i po nivou rizika), privremeno su isključeni.
 
 Ovo mi je prvi full-stack projekat, pa se kod još mijenja.
