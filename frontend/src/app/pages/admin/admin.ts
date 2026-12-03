@@ -39,7 +39,7 @@ export class Admin  implements OnInit {
       sjediste: f.sjediste ?? '',
       pib: f.pib ?? '',
       sifraDjelatnosti: f.sifraDjelatnosti ??'',
-      datumOsnivanja: f.datumOsnivanja ??'',
+      datumOsnivanja: f.datumOsnivanja || null,
       telefon:  f.telefon ??'',
       email: f.email ??'',
       posljedice: f.posljedice ?? 4,
@@ -68,7 +68,9 @@ export class Admin  implements OnInit {
 
     this.korisnikService.getMe().pipe(
       switchMap(korisnik =>this.korisnikService.getFirma(korisnik.firmaId))).subscribe({
-      next: (firma) =>{ this.firma.set(firma), this.firmaForm.patchValue(firma)},
+      next: (firma) =>{
+        this.firma.set(firma);
+        this.firmaForm.patchValue(firma)},
       error: () => this.greska.set('greksa u ucitavanju firme')
     })
   }

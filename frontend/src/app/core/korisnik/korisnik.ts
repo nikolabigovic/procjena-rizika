@@ -25,6 +25,6 @@ export class KorisnikService {
   }
 
   updateFirma(id: number, firma: RegisterFirmaRequest){//koristim isti model kao za registraciju jer se podudara sa request dto-om
-    return this.http.put(`${environment.apiUrl}/firma/${id}`, firma);
+    return this.http.put<Firma>(`${environment.apiUrl}/firma/${id}`, firma);
 }
 }

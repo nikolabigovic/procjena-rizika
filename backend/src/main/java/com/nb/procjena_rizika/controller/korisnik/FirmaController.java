@@ -59,7 +59,7 @@ public class FirmaController {
 
 
     @PutMapping("/{id}")
-    public ResponseEntity<FirmaResponseDto> update(@PathVariable Integer id, @RequestBody FirmaRequestDto firmaRequestDto){
+    public ResponseEntity<FirmaResponseDto> update(@PathVariable Integer id,@Valid @RequestBody FirmaRequestDto firmaRequestDto){
         return ResponseEntity.ok(firmaService.update(id, firmaRequestDto));
     }
 
