@@ -21,3 +21,5 @@ export interface Firma{
   posljedice:number;
 
 }
+
+

@@ -2,13 +2,20 @@
 
 <section class="card p">
   <h2>Podaci o firmi (obveznik)</h2>
+  <form [formGroup]="firmaForm" (ngSubmit)="sacuvaj()">
   <div class="grid2">
-    <label class="field">Naziv firme<input type="text" [value]="firma()?.nazivFirme"></label>
-    <label class="field">PIB<input type="text" [value]="firma()?.pib"></label>
-    <label class="field">Šifra djelatnosti<input type="text" [value]="firma()?.sifraDjelatnosti"></label>
-    <label class="field">Posljedice (1–5)<input type="text" [value]="firma()?.posljedice"></label>
+
+    <label class="field">Naziv firme<input type="text" formControlName="nazivFirme"></label>
+    <label class="field">PIB<input type="text" formControlName="pib"></label>
+    <label class="field">Sjediste<input type="text" formControlName="sjediste"></label>
+    <label class="field">Šifra djelatnosti<input type="text" formControlName="sifraDjelatnosti"></label>
+    <label class="field">Posljedice (1–5)<input type="number" formControlName="posljedice"></label>
+    <label class="field">Telefon<input type="text" formControlName="telefon"></label>
+    <label class="field">Email<input type="text" formControlName="email"></label>
+    <label class="field">Datum osnivanja<input type="date" formControlName="datumOsnivanja"></label>
   </div>
-  <div><button class="btn" type="button">Sačuvaj</button></div>
+  <div><button class="btn" type="submit" [disabled]="firmaForm.invalid">Sačuvaj</button></div>
+  </form>
 </section>
 
 <section class="card">
@@ -21,7 +28,7 @@
   </div>
   <div class="scroll">
     <table class="tbl">
-      <thead><tr><th>Ime i prezime</th><th>Korisničko ime</th><th>E-mail</th><th>Uloga</th><th></th></tr></thead>
+      <thead><tr><th>Ime i prezime</th><th>Korisničko ime</th><th>E-mail</th><th>Uloga</th></tr></thead>
       <tbody>
         @for (k of korisnici(); track k.id){
         <tr><td>{{k.ime}} {{k.prezime}}</td><td>{{k.username}}</td><td>{{k.email}}</td><td>{{k.roleNaziv}}</td></tr>

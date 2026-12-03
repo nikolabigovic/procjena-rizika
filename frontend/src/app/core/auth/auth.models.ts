@@ -11,7 +11,7 @@ export interface RegisterFirmaRequest{
   datumOsnivanja: string | null;
   telefon: string | null ;
   email: string;
-  posljedice:number;
+  posljedice: number;
 }
 
 export interface RegisterKorisnikRequest{
