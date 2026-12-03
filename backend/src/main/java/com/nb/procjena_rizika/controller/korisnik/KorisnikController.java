@@ -54,10 +54,10 @@ public class KorisnikController {
 //        return ResponseEntity.ok(korisnikService.findByUsername(username));
 //    }
 //
-//    @GetMapping("/all")
-//    public ResponseEntity<List<KorisnikResponseDto>> findAll() {
-//        return ResponseEntity.ok(korisnikService.findAll());
-//    }
+    @GetMapping("/all")
+    public ResponseEntity<List<KorisnikResponseDto>> findAll() {
+        return ResponseEntity.ok(korisnikService.findAll());
+    }
 
     //update
 

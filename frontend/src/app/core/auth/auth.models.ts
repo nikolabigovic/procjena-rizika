@@ -11,7 +11,7 @@ export interface RegisterFirmaRequest{
   datumOsnivanja: string | null;
   telefon: string | null ;
   email: string;
-  posljedice:number;
+  posljedice: number;
 }
 
 export interface RegisterKorisnikRequest{
@@ -37,5 +37,6 @@ export interface JwtResponse {
 export interface KorisnikBannerInfo{
   username: string;
   roleNaziv: string;
+  firmaNaziv: string;
 }
 

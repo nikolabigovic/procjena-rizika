@@ -21,6 +21,8 @@ public interface KorisnikRepository extends JpaRepository<Korisnik,Integer> {
 
     Optional<Korisnik> findByIdAndFirmaId(Integer id,Integer firmaId);
 
+    List<Korisnik> findAllByFirmaId(Integer firmaId);
+
 
     
 }

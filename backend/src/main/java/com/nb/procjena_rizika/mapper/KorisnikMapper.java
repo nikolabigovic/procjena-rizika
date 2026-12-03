@@ -13,6 +13,7 @@ public interface KorisnikMapper {
 
     @Mapping(source = "role.naziv", target="roleNaziv" )
     @Mapping(source="firma.id", target="firmaId")
+    @Mapping(source="firma.nazivFirme", target = "firmaNaziv")
     KorisnikResponseDto toResponse(Korisnik korisnik);
 
     @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)

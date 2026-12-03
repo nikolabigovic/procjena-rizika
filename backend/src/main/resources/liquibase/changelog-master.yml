@@ -1,0 +1,5 @@
+databaseChangeLog:
+  - include:
+      file: liquibase/changes/001-schema.sql
+  - include:
+      file: liquibase/changes/002-seed.sql

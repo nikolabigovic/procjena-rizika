@@ -17,6 +17,7 @@ public class KorisnikResponseDto {
     private String email;
     private String roleNaziv;
     private Integer firmaId;
+    private String firmaNaziv;
 
 
 

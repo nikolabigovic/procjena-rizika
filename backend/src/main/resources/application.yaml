@@ -4,12 +4,17 @@ spring:
 
 
   datasource:
-    url: jdbc:mysql://localhost:3306/rizik_db
+    url: jdbc:mysql://localhost:3306/rizik_db_liquibase
     username: root
     password: ${DB_PASSWORD}
     driver-class-name: com.mysql.cj.jdbc.Driver
 
+  liquibase:
+    change-log: classpath:liquibase/changelog-master.yml
+
 server:
+#  address: 0.0.0.0
+#  port: 8080
   error:
     include-message: always
     include-binding-errors: always
@@ -18,3 +23,5 @@ jwt:
   secret: "${JWT_SECRET}"
   ttl: 30
   refresh: 90
+
+
