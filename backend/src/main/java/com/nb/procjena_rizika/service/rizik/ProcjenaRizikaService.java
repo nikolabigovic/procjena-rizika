@@ -20,10 +20,7 @@ import com.nb.procjena_rizika.repository.klijent.KlijentFizickoLiceRepository;
 import com.nb.procjena_rizika.repository.klijent.KlijentPravnoLiceRepository;
 import com.nb.procjena_rizika.repository.korisnik.FirmaRepository;
 import com.nb.procjena_rizika.repository.korisnik.KorisnikRepository;
-import com.nb.procjena_rizika.repository.rizik.IndikatorOcjenaRepository;
-import com.nb.procjena_rizika.repository.rizik.IndikatorRizikaRepository;
-import com.nb.procjena_rizika.repository.rizik.NivoRizikaRepository;
-import com.nb.procjena_rizika.repository.rizik.ProcjenaRizikaRepository;
+import com.nb.procjena_rizika.repository.rizik.*;
 import com.nb.procjena_rizika.repository.sifre.SifreDjelatnostiRepository;
 import com.nb.procjena_rizika.service.klijent.TrenutniKorisnikService;
 import com.nb.procjena_rizika.service.logika.IzracunavanjePretnjeService;
@@ -54,6 +51,8 @@ public class ProcjenaRizikaService {
     private final NivoRizikaRepository nivoRizikaRepository;
     private final TrenutniKorisnikService trenutniKorisnikService;
     private final ProvjeraVlasnistvaService provjeraVlasnistvaService;
+    private final RanjivostRepository ranjivostRepository;
+
     //create
     @Transactional//da osiguram da ce cijela biti unesena uvijek
     public ProcjenaRizikaResponseDto create(ProcjenaRizikaRequestDto procjenaRizikaRequestDto) {
@@ -176,7 +175,15 @@ public class ProcjenaRizikaService {
                 procjenaRizika.setUkupniRizik(ukupniRizik2);
                 procjenaRizika.setAutomatskiRizik(true);
 
-                if(izracunavanjeRizikaService.daLiJeSifraRizicna(sifreDjelatnostiRepository.findBySifra(sifraKlijenta))){
+
+                //cijeli ovaj blok je open to change zato sto je bolje mozda promjeniti if petlju gore ali za sad nek ostane ovako
+                if(izracunavanjeRizikaService.daLiJeSifraRizicna(sifreDjelatnostiRepository.findBySifra(sifraKlijenta))){//testiram promjenicu je posle znam da je mogu bolje napisat
+                    prijetnja=ranjivostRepository.findBySifraDjelatnosti(sifraKlijenta).getOcjena();
+                    procjenaRizika.setPrijetnja(prijetnja);
+                    Double ukupniRizik3= izracunavanjeRizikaService.izracunavanjeUkupnogRizika(prijetnja,ranjivost,posljedica);
+                    procjenaRizika.setUkupniRizik(ukupniRizik3);
+                    nivoRizika=izracunavanjeRizikaService.klasifikacijaRizika(ukupniRizik3);
+
                     if(procjenaRizika.getObrazlozenje()==null){
                         procjenaRizika.setObrazlozenje("Sifra djelatnosti je rizicna. Prijetnja je automatski setovana na 5. ");
                     }
@@ -203,8 +210,8 @@ public class ProcjenaRizikaService {
             }
 
 
-            procjenaRizika.setNivoRizika(nivoRizika);
 
+            procjenaRizika.setNivoRizika(nivoRizika);
             procjenaRizika.setDatumNaredneProcjene(izracunavanjeRizikaService.izracunavanjeDatumaNaredneProcjene(nivoRizika));
 
 

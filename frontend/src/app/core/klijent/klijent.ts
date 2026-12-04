@@ -24,5 +24,9 @@ export class KlijentService {
     return this.http.put<KlijentPravnoLice>(`${this.url}/${id}`,klijent);
   }
 
+  getMe():Observable<KlijentPravnoLice>{
+    return this.http.get<KlijentPravnoLice>(`${environment.apiUrl}/klijent/getMe`);
+  }
+
 
 }

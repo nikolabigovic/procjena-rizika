@@ -35,6 +35,8 @@ public class KlijentPravnoLiceController {
         return ResponseEntity.ok(klijentPravnoLiceService.findAll());
     }
 
+
+
 //TRENUTNO SE NE KORISTE ENDPOINTI A NISU OSIGURANI
 
 //    @GetMapping("/pib/{pib}")
