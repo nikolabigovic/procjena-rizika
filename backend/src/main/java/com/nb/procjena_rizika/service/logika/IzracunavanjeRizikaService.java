@@ -74,11 +74,11 @@ public class IzracunavanjeRizikaService {
 
     public LocalDate izracunavanjeDatumaNaredneProcjene(NivoRizika nivoRizika){
         var id=nivoRizika.getId();
-        if (id==1 || id==2) return LocalDate.now().plusMonths(12);
-        else if (id==3) return LocalDate.now().plusMonths(6);
-        else if (id==4) return LocalDate.now().plusMonths(3);
-        else if (id==5) return LocalDate.now().plusMonths(1);
-        else return LocalDate.now().plusDays(30);
+        if (id==1 || id==2) return LocalDate.now().plusMonths(24);
+        else if (id==3) return LocalDate.now().plusMonths(12);
+        else if (id==4) return LocalDate.now().plusMonths(12);
+        else if (id==5) return LocalDate.now().plusMonths(6);
+        else return LocalDate.now().plusMonths(6);
     }
 
     public Boolean daLiJeSifraRizicna(SifreDjelatnosti sifreDjelatnosti) {
