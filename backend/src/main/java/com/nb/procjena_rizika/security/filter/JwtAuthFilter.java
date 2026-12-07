@@ -13,6 +13,7 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
@@ -53,7 +54,7 @@ public class JwtAuthFilter extends OncePerRequestFilter {
                 }
             }
         }
-        catch (JwtException e) {
+        catch (JwtException  | UsernameNotFoundException e) { //dodat usernamenot found exception da ako se korisnik izbrise da njegov token tad prestane raditi. imao sam problem sa dockerom koji je vukao stari token kada je na tom portu bio podignut samo image backa
             log.warn("Nevalidni token: {}", e.getMessage());
         }
 
