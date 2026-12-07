@@ -3,3 +3,5 @@ databaseChangeLog:
       file: liquibase/changes/001-schema.sql
   - include:
       file: liquibase/changes/002-seed.sql
+  - include:
+      file: liquibase/changes/003-ranjivosti-ispravka.sql
