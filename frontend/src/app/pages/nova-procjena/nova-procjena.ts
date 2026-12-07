@@ -115,11 +115,21 @@ export class NovaProcjena implements OnInit {
 
   }
 
+
+
   postaviSveNa5() {
-    for (const kontrola of this.form.controls.ocjene.controls) {
-      kontrola.setValue(5);
+    if (this.form.controls.automatskiRizik.value) {
+      for (const kontrola of this.form.controls.ocjene.controls) {
+        kontrola.setValue(5);
+      }
+
     }
-  }
+    else{
+      for (const kontrola of this.form.controls.ocjene.controls) {
+        kontrola.setValue(null);
+    }
+    }}
+
 
   postaviSveNa4() {
     for (const kontrola of this.form.controls.ocjene.controls) {

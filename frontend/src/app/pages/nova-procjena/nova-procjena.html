@@ -13,13 +13,12 @@
   </section>
   <section class="card p">
     <h2>Automatski rizik</h2>
-
     <label class="chk">
-      <input type="checkbox" formControlName="automatskiRizik" (click)="postaviSveNa5()">
+      <input type="checkbox" formControlName="automatskiRizik" (change)="postaviSveNa5()">
       Ručno postavi visok rizik
     </label>
 
-    @if (form.controls.automatskiRizik.value) {
+    @if (form.controls.automatskiRizik.value==true) {
     <label class="field">Ponuđeni razlozi
       <select #razlog (change)="izaberiRazlog(razlog.value)">
         <option value="" disabled selected>Izaberite razlog</option>
