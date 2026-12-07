@@ -7,6 +7,7 @@ import {Indikator} from '../../core/procjena/indikator';
 import {IndikatorRizika, ProcjenaRizikaRequest, ProcjenaRizikaResponse} from '../../core/procjena/procjena.models';
 import {Procjena} from '../../core/procjena/procjena';
 import {DatePipe, DecimalPipe} from '@angular/common';
+import {Router} from '@angular/router';
 
 @Component({
   selector: 'app-nova-procjena',
@@ -17,7 +18,8 @@ import {DatePipe, DecimalPipe} from '@angular/common';
 export class NovaProcjena implements OnInit {
   private fb = inject(FormBuilder);
   private klijentService = inject(KlijentService);
-  private indikatorService = inject(Indikator)
+  private indikatorService = inject(Indikator);
+  private router = inject(Router);
 
   klijenti = signal<KlijentPravnoLice[]>([]);
   greska=signal<string | null>(null);
@@ -44,6 +46,7 @@ export class NovaProcjena implements OnInit {
   ngOnInit() {
     this.klijentService.getAll().subscribe({
       next: (lista )=>this.klijenti.set(lista),
+
       error:()=>this.greska.set("greska u unosu procjene")
     })
 
@@ -92,6 +95,7 @@ export class NovaProcjena implements OnInit {
       next:(odgovor)=>{
         this.rezultat.set(odgovor);
         this.salje.set(false);
+        this.router.navigate([`klijenti`]);
       },
       error:()=> {
         this.greska.set("greska pri cuvanju procjene!");
@@ -106,6 +110,42 @@ export class NovaProcjena implements OnInit {
   postaviSveNa1(){
     for(const kontrola of this.form.controls.ocjene.controls){
       kontrola.setValue(1);
+    }
+
+
+  }
+
+
+
+  postaviSveNa5() {
+    if (this.form.controls.automatskiRizik.value) {
+      for (const kontrola of this.form.controls.ocjene.controls) {
+        kontrola.setValue(5);
+      }
+
+    }
+    else{
+      for (const kontrola of this.form.controls.ocjene.controls) {
+        kontrola.setValue(null);
+    }
+    }}
+
+
+  postaviSveNa4() {
+    for (const kontrola of this.form.controls.ocjene.controls) {
+      kontrola.setValue(4);
+    }
+  }
+
+  postaviSveNa3() {
+    for (const kontrola of this.form.controls.ocjene.controls) {
+      kontrola.setValue(3);
+    }
+  }
+
+  postaviSveNa2() {
+    for (const kontrola of this.form.controls.ocjene.controls) {
+      kontrola.setValue(2);
     }
   }
 
