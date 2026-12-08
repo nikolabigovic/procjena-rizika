@@ -17,6 +17,7 @@
         <td><span class="chip c{{p.nivoRizikaId}}"> {{p.nivoRizikaNaziv}}</span></td>
         <td>{{p.korisnikKreatorImeIPrezime}}</td>
        <td > <a class="act" routerLink="/procjena/prikaz/{{p.id}}">Prikazi</a></td>
+        <td><a class="act" (click)="obrisi(p.id)" color="red">Izbriši</a></td>
       </tr>
       } @empty {
       <tr><td colspan="8">Nema procjena.</td></tr>

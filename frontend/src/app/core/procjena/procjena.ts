@@ -30,6 +30,10 @@ export class Procjena {
     return this.http.get<ProcjenaRizikaResponse[]>(`${environment.apiUrl}/pr/kl/${klijentId}`);
   }
 
+  deleteById(id:number){
+    return this.http.delete(`${environment.apiUrl}/pr/${id}`);
+}
+
   // getPoslednje(klijentId: number): number{
   //   return this.http.get<number>()
 
