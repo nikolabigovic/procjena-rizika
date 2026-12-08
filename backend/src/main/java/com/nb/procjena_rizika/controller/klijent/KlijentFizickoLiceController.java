@@ -54,6 +54,10 @@ public class KlijentFizickoLiceController {
 //    }
 
 
+    @GetMapping("/pl/{pravnoLiceId}")
+    public ResponseEntity<List<KFLResponseDto>> getAllByPravnoLiceId(@PathVariable Integer pravnoLiceId) {
+        return ResponseEntity.ok(klijentFizickoLiceService.findAllByPravnoLiceId(pravnoLiceId));
+    }
 
 
 

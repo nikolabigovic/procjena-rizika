@@ -60,6 +60,14 @@ public class KlijentFizickoLiceService {
 
     }
 
+    public List<KFLResponseDto> findAllByPravnoLiceId(Integer id) {
+        KlijentPravnoLice kpl = klijentPravnoLiceRepository.findById(id).orElseThrow();
+        if(provjeraVlasnistvaService.nadjiSvog(kpl.getFirma().getId())){
+            return repository.findAllByPravnoLiceId(kpl.getId()).stream().map(mapper::toResponse).toList();
+        }
+        else throw new ProvjeraVlasnistvaException("nemate pravo pretraziti ove klijente!");
+    }
+
     public KFLResponseDto findByMaticniBr(String jmbg){
         return mapper.toResponse(repository.findByMaticniBr(jmbg));
     }
