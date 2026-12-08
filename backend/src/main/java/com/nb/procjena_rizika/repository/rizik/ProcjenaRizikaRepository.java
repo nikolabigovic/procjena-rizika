@@ -32,4 +32,6 @@ public interface ProcjenaRizikaRepository extends JpaRepository<ProcjenaRizika, 
     List<ProcjenaRizika> findTop20ByKlijentPravnoLiceFirmaIdOrderByDatumProcjeneDesc(Integer firmaId);
 
     Optional<ProcjenaRizika> findByIdAndKlijentPravnoLiceFirmaId(Integer id, Integer kreatorFirmaId);
+
+    List<ProcjenaRizika> findAllByKlijentPravnoLiceId(Integer klijentPravnoLiceId);
 }

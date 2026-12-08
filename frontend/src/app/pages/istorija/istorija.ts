@@ -4,7 +4,7 @@ import {Procjena} from '../../core/procjena/procjena';
 import {ProcjenaRizikaResponse} from '../../core/procjena/procjena.models';
 
 import {DatePipe, DecimalPipe} from '@angular/common';
-import {ActivatedRoute, RouterLink} from '@angular/router';
+import {ActivatedRoute, Router, RouterLink} from '@angular/router';
 
 @Component({
   selector: 'app-istorija',
@@ -13,8 +13,9 @@ import {ActivatedRoute, RouterLink} from '@angular/router';
 })
 export class Istorija implements OnInit {
   private procjenaService= inject(Procjena);
-
+  private router = inject(Router);
   private route = inject(ActivatedRoute);
+  private url = this.router.url;
 
   procjene = signal<ProcjenaRizikaResponse[]>([]);
   greska=signal<string | null>(null);
@@ -33,6 +34,15 @@ export class Istorija implements OnInit {
     }
 
 
+      }
 
-  }
+  obrisi(id:number){
+       if(confirm("Da li ste sigurni da zelite da izbriste procjenu?")){
+         this.procjenaService.deleteById(id).subscribe({
+           next:() => window.location.reload(),
+           error:() =>this.greska.set("greska pri brisanju procjene")
+      })}
+      else window.location.reload();
+
 }
+  }

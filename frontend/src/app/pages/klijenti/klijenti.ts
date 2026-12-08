@@ -1,5 +1,5 @@
 import {Component, inject, OnInit, signal} from '@angular/core';
-import { RouterLink } from '@angular/router';
+import {Router, RouterLink} from '@angular/router';
 import {KlijentService} from '../../core/klijent/klijent';
 import {KlijentPravnoLice, KlijentPravnoLiceRequest} from '../../core/klijent/klijent.models';
 import {DatePipe} from '@angular/common';
@@ -11,6 +11,7 @@ import {DatePipe} from '@angular/common';
 })
 export class Klijenti implements OnInit {
   private klijentService = inject(KlijentService);
+  private router = inject(Router);
 
   klijenti = signal<KlijentPravnoLice[]>([]);
   greska = signal<string | null>(null);
@@ -21,5 +22,7 @@ export class Klijenti implements OnInit {
       error: ()=>this.greska.set("greska pri ucitavanju klijenata.")
     })
   }
+
+
 }
 

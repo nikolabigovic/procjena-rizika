@@ -1,10 +1,12 @@
-import {Component, inject, OnInit, signal} from '@angular/core';
+import {ChangeDetectorRef, Component, inject, OnInit, signal} from '@angular/core';
 import {ActivatedRoute, Router, RouterLink} from '@angular/router';
 import {FormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
 import {KlijentService} from '../../core/klijent/klijent';
-import {KlijentPravnoLiceRequest, STATUSI_FIZICKOG_LICA} from '../../core/klijent/klijent.models';
+import {KlijentFizickoLiceRequest, KlijentPravnoLiceRequest, STATUSI_FIZICKOG_LICA} from '../../core/klijent/klijent.models';
 import {FizickoLice} from '../../core/klijent/fizicko-lice';
-import {forkJoin} from 'rxjs';
+import {forkJoin, Observable} from 'rxjs';
+import {AuthService} from '../../core/auth/auth-service';
+import {toSignal} from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-klijent-forma',
@@ -17,15 +19,22 @@ export class KlijentForma implements OnInit {
   private router = inject(Router);
   greska = signal<string | null>("")
   private fizickoLiceService = inject(FizickoLice)
+  private authService = inject(AuthService);
+  bannerInfo=toSignal(this.authService.getBannerInfo());
+
   statusi = STATUSI_FIZICKOG_LICA;
 
 
   private route = inject(ActivatedRoute);
+  private cdr = inject(ChangeDetectorRef);
 
   public id: number | null = null;
 
+  private obrisanaLica: number[] = []; // id-jevi postojecih lica koja je korisnik uklonio iz forme
+
   private napraviLice() {
     return this.fb.group({
+      id: [null as number | null], // null = novo lice, broj = lice koje vec postoji u bazi
       ime: ['', [Validators.required, Validators.maxLength(100)]],
       prezime: ['', [Validators.required, Validators.maxLength(100)]],
       maticniBr: ['', [Validators.required, Validators.pattern(/^\d{13}$/)]],
@@ -86,19 +95,34 @@ export class KlijentForma implements OnInit {
   }
 
   ukloniLice(i: number) {
+    const id = this.form.controls.fizickaLica.at(i).value.id;
+    if (id) {
+      this.obrisanaLica.push(id); // lice postoji u bazi -> obrisace se tek na "Sacuvaj"
+    }
     this.form.controls.fizickaLica.removeAt(i);
+  }
+
+  obrisiKlijenta():void{
+    if (!this.id){
+      this.router.navigate(['klijent']);
+    }
+    else{
+        if(confirm("Da li ste sigurni? Brisanjem klijenta se brisu njegova fizicka lica i procjene!")){
+        this.klijentService.deleteById(this.id).subscribe({
+          next:()=> this.router.navigate(['klijenti']),
+          error:()=> this.greska.set("greska pri brisanju klijenta.")
+        });
+      }
+    else return;
+    }
+
   }
 
   private sacuvajLica(pravnoLiceId: number) {
     const lica = this.form.getRawValue().fizickaLica;
 
-    if (lica.length === 0) {
-      this.router.navigate(['/klijenti']);
-      return;
-    }
-
-    const zahtjevi = lica.map((l) =>
-      this.fizickoLiceService.create({
+    const zahtjevi: Observable<unknown>[] = lica.map((l) => {
+      const request: KlijentFizickoLiceRequest = {
         ime: l.ime ?? '',
         prezime: l.prezime ?? '',
         maticniBr: l.maticniBr ?? '',
@@ -107,8 +131,23 @@ export class KlijentForma implements OnInit {
         isPel: l.isPel ?? false,
         statusId: l.statusId ?? 1,
         pravnoLiceId: pravnoLiceId,
-      })
-    );
+      };
+      // lice vec postoji u bazi -> update, novo lice -> create
+      return l.id
+        ? this.fizickoLiceService.update(l.id, request)
+        : this.fizickoLiceService.create(request);
+    });
+
+    // lica koja su postojala u bazi, a korisnik ih je uklonio iz forme
+    for (const id of this.obrisanaLica) {
+      zahtjevi.push(this.fizickoLiceService.deleteById(id));
+    }
+
+    // forkJoin sa praznim nizom nikad ne pozove next, zato ovdje odmah idemo nazad
+    if (zahtjevi.length === 0) {
+      this.router.navigate(['/klijenti']);
+      return;
+    }
 
     forkJoin(zahtjevi).subscribe({
       next: () => this.router.navigate(['/klijenti']),
@@ -130,6 +169,19 @@ export class KlijentForma implements OnInit {
           this.form.patchValue(klijent),
         error:(greska)=>this.greska.set('Greska pri ucitavanju zeljenog klijenta'),
       })
+
+      this.fizickoLiceService.getByPravnoLiceId(this.id).subscribe({
+        next: (lica) => {
+          for (const lice of lica) {
+            const grupa = this.napraviLice(); // prazna grupa sa svim validatorima
+            grupa.patchValue(lice);           // popuni je podacima iz baze (ukljucujuci id)
+            this.form.controls.fizickaLica.push(grupa);
+          }
+          // aplikacija je zoneless: FormArray nije signal, pa Angularu moramo reci da ponovo iscrta stranicu
+          this.cdr.markForCheck();
+        },
+        error: () => this.greska.set('Greska pri ucitavanju fizickih lica'),
+      });
 
     }
   }

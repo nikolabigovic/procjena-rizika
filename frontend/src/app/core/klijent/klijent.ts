@@ -28,5 +28,9 @@ export class KlijentService {
     return this.http.get<KlijentPravnoLice>(`${environment.apiUrl}/klijent/getMe`);
   }
 
+  deleteById(id: number){
+    return this.http.delete(`${this.url}/${id}`);
+  }
+
 
 }

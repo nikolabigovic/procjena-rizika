@@ -14,4 +14,16 @@ export class FizickoLice {
   create(request: KlijentFizickoLiceRequest): Observable<KlijentFizickoLiceResponse>{
     return this.http.post<KlijentFizickoLiceResponse>(this.url, request);
   }
+
+  getByPravnoLiceId(id: number):Observable<KlijentFizickoLiceResponse[]>{
+    return this.http.get<KlijentFizickoLiceResponse[]>(`${this.url}/pl/${id}`);
+}
+
+  update(id: number, request: KlijentFizickoLiceRequest): Observable<KlijentFizickoLiceResponse>{
+    return this.http.put<KlijentFizickoLiceResponse>(`${this.url}/${id}`, request);
+  }
+
+  deleteById(id: number): Observable<void>{
+    return this.http.delete<void>(`${this.url}/${id}`);
+  }
 }
