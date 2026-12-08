@@ -5,6 +5,8 @@ import {KlijentService} from '../../core/klijent/klijent';
 import {KlijentPravnoLiceRequest, STATUSI_FIZICKOG_LICA} from '../../core/klijent/klijent.models';
 import {FizickoLice} from '../../core/klijent/fizicko-lice';
 import {forkJoin} from 'rxjs';
+import {AuthService} from '../../core/auth/auth-service';
+import {toSignal} from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-klijent-forma',
@@ -17,6 +19,9 @@ export class KlijentForma implements OnInit {
   private router = inject(Router);
   greska = signal<string | null>("")
   private fizickoLiceService = inject(FizickoLice)
+  private authService = inject(AuthService);
+  bannerInfo=toSignal(this.authService.getBannerInfo());
+
   statusi = STATUSI_FIZICKOG_LICA;
 
 
@@ -87,6 +92,22 @@ export class KlijentForma implements OnInit {
 
   ukloniLice(i: number) {
     this.form.controls.fizickaLica.removeAt(i);
+  }
+
+  obrisiKlijenta():void{
+    if (!this.id){
+      this.router.navigate(['klijent']);
+    }
+    else{
+        if(confirm("Da li ste sigurni? Brisanjem klijenta se brisu njegova fizicka lica i procjene!")){
+        this.klijentService.deleteById(this.id).subscribe({
+          next:()=> this.router.navigate(['klijenti']),
+          error:()=> this.greska.set("greska pri brisanju klijenta.")
+        });
+      }
+    else return;
+    }
+
   }
 
   private sacuvajLica(pravnoLiceId: number) {

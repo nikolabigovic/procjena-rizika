@@ -22,4 +22,6 @@ public interface KlijentFizickoLiceRepository extends JpaRepository<KlijentFizic
 
     KlijentFizickoLice findByIdAndPravnoLiceFirmaId(Integer id, Integer firmaId);
 
+    List<KlijentFizickoLice> findAllByPravnoLiceId(Integer firmaId);
+
 }

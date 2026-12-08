@@ -54,6 +54,11 @@
   </section>
   @if (greska()) { <p>{{ greska() }}</p> }
   <div class="hd" style="justify-content: flex-end">
+
+    @if( id && bannerInfo()?.roleNaziv == "ADMIN"){
+    <button type="button" class="act d" (click)="obrisiKlijenta()">Izbriši</button>
+    }
+
     <a class="btn o" routerLink="/klijenti">Otkaži</a>
     <button class="btn" type="submit" [disabled]="form.invalid">Sačuvaj</button>
   </div>

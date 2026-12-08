@@ -5,15 +5,18 @@ import com.nb.procjena_rizika.dto.response.KPLResponseDto;
 import com.nb.procjena_rizika.exception.KlijentVecPostojiExcpetion;
 import com.nb.procjena_rizika.exception.ProvjeraVlasnistvaException;
 import com.nb.procjena_rizika.mapper.KlijentPravnoLiceMapper;
+import com.nb.procjena_rizika.model.klijent.KlijentFizickoLice;
 import com.nb.procjena_rizika.model.klijent.KlijentPravnoLice;
 import com.nb.procjena_rizika.model.korisnik.Firma;
 import com.nb.procjena_rizika.model.korisnik.Korisnik;
 import com.nb.procjena_rizika.model.rizik.ProcjenaRizika;
+import com.nb.procjena_rizika.repository.klijent.KlijentFizickoLiceRepository;
 import com.nb.procjena_rizika.repository.klijent.KlijentPravnoLiceRepository;
 import com.nb.procjena_rizika.repository.korisnik.FirmaRepository;
 import com.nb.procjena_rizika.repository.korisnik.KorisnikRepository;
 import com.nb.procjena_rizika.repository.rizik.ProcjenaRizikaRepository;
 import com.nb.procjena_rizika.service.logika.ProvjeraVlasnistvaService;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -32,6 +35,7 @@ public class KlijentPravnoLiceService {
     private final ProcjenaRizikaRepository procjenaRizikaRepository;
     private final TrenutniKorisnikService trenutniKorisnikService;
     private final ProvjeraVlasnistvaService provjeraVlasnistvaService;
+    private final KlijentFizickoLiceRepository klijentFizickoLiceRepository;
 
 
 //ovjde je provjera vlasnistva na svaki endpoint
@@ -138,11 +142,26 @@ public class KlijentPravnoLiceService {
 
 
     //deletee
+    @Transactional //spasava me samo tako
     public void deleteById(int id) {
-        KlijentPravnoLice klijentPravnoLice = repository.findById(id).orElseThrow();
-        if (provjeraVlasnistvaService.nadjiSvog(klijentPravnoLice.getFirma().getId())) {
-            repository.deleteById(id);
+        if (provjeraVlasnistvaService.nadjiSvog(repository.findById(id).get().getFirma().getId())) {//ali sam ja ipak poduplao zastitu
+            KlijentPravnoLice klijentPravnoLice = repository.findById(id).orElseThrow();
+
+
+            List<KlijentFizickoLice> listaFizickihLica= klijentFizickoLiceRepository.findAllByPravnoLiceId(klijentPravnoLice.getId());
+
+            List<ProcjenaRizika> listaProcjena= procjenaRizikaRepository.findAllByKlijentPravnoLiceId(klijentPravnoLice.getId());
+            procjenaRizikaRepository.deleteAll(listaProcjena);
+            klijentFizickoLiceRepository.deleteAll(listaFizickihLica);
+
+            if (provjeraVlasnistvaService.nadjiSvog(klijentPravnoLice.getFirma().getId())) {
+                repository.deleteById(id);
+            }
+            else throw new ProvjeraVlasnistvaException("Ne mozete izbrisati klijente koji ne pripadaju vasoj firmi!");
+
         }
-        else throw new ProvjeraVlasnistvaException("Ne mozete izbrisati klijente koji ne pripadaju vasoj firmi!");
-    }
+        else throw new ProvjeraVlasnistvaException("nemate pravo brisat ovog klijenta!");
+        }
+
+
 }
