@@ -48,6 +48,7 @@ public class SecurityConfig {
                         .requestMatchers("/error").permitAll()
                         .requestMatchers("/api/pr/edit").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.POST).authenticated()
+                        .requestMatchers(HttpMethod.GET,"/api/sifre-djelatnosti").permitAll()
                         .requestMatchers(HttpMethod.GET).authenticated()
                         .requestMatchers(HttpMethod.DELETE).hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PUT).hasRole("ADMIN"))

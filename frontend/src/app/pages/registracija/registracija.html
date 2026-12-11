@@ -18,9 +18,13 @@
         <label class="field">Sjedište *
           <input type="text" formControlName="sjediste">
         </label>
-        <label class="field">Šifra djelatnosti *
-          <input type="text" formControlName="sifraDjelatnosti" placeholder="npr. 47.11">
-        </label>
+        <label class="field">Šifra djelatnosti<input type="text" list="listaSifri" formControlName="sifraDjelatnosti" placeholder="pretrazite po sifri ili po nazivu"></label>
+        <datalist id="listaSifri">
+          @for (s of listaSifri(); track s.sifra){
+          <option [value]="s.sifra">{{s.naziv}}</option>
+
+          }
+        </datalist>
         <label class="field">Datum osnivanja *
           <input type="date" formControlName="datumOsnivanja">
         </label>
