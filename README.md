@@ -1,7 +1,15 @@
 # AML/CFT Risk Assessment
 
+> ⚠️ **Projekat je još u izradi (work in progress) i služi samo kao proof of concept.**
+> Nije namijenjen za upotrebu sa pravim podacima o klijentima. Logika procjene možda još nije
+> u potpunosti usklađena sa zakonom i smjernicama, pa rezultate ne treba koristiti za stvarne odluke.
+
 Aplikacija za procjenu rizika od pranja novca i finansiranja terorizma za klijente (pravna lica),
 rađena po crnogorskom Zakonu o sprečavanju pranja novca i finansiranja terorizma i smjernicama FOJ-a.
+
+**Live:** https://spnft.me
+
+Demo nalog: korisničko ime `demo`, lozinka `demo1234`
 
 Korisnik unese klijenta i povezana fizička lica, ocijeni 84 indikatora rizika, a aplikacija izračuna
 nivo rizika i datum naredne procjene.
@@ -34,39 +42,12 @@ označi uz obrazloženje. Procjena se može ispraviti samo u prvih 7 dana.
 - Backend: Java 26, Spring Boot 4.1, Spring Security + JWT, Spring Data JPA, MapStruct, Lombok
 - Frontend: Angular 22
 - Baza: MySQL 8, šema i šifarnici preko Liquibase-a
+- Deploy: Docker Compose (MySQL, backend, frontend na nginx-u, Caddy sa HTTPS-om) na Hetzner VPS-u
 
 ```
 backend/    Spring Boot REST API
 frontend/   Angular aplikacija
 ```
-
-## Pokretanje
-
-Potrebni su Java 26, Node.js i MySQL 8.
-
-Baza: dovoljno je napraviti praznu bazu.
-```sql
-CREATE DATABASE rizik_db_liquibase CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
-```
-Tabele i šifarnike pravi Liquibase pri prvom pokretanju backenda. 
-Changelog je u `backend/src/main/resources/liquibase/`.
-
-Backend (treba postaviti `DB_PASSWORD` i `JWT_SECRET`, min. 32 karaktera):
-```bash
-cd backend
-./mvnw spring-boot:run
-```
-
-Frontend:
-```bash
-cd frontend
-npm install
-npx ng serve
-```
-
-Aplikacija je na `http://localhost:4200`, API na `http://localhost:8080`.
-
-Na početnoj stranici registruj firmu. Prvi nalog firme dobija ulogu ADMIN.
 
 ## Uloge
 
@@ -81,15 +62,15 @@ Radi:
 - registracija firme sa prvim (admin) nalogom, prijava, odjava
 - klijenti sa fizičkim licima, nova procjena, nivo rizika i naredna procjena u listi klijenata
 - istorija procjena (zadnjih 20 za firmu ili sve za jednog klijenta) i pregled pojedinačne procjene
+- izmjena klijenta zajedno sa fizičkim licima (dodavanje, izmjena, brisanje), brisanje klijenta i procjene (ADMIN)
+- izbor šifre djelatnosti pretragom iz šifarnika u bazi
 - izloženost firme: prosječni rizik, broj klijenata sa i bez procjene, visokorizični klijenti, procjene koje uskoro ističu
+- admin panel: pregled i izmjena podataka firme, lista korisnika firme
 - podaci su odvojeni po firmi, a izmjene i brisanje provjeravaju da li zapis pripada firmi korisnika
+- Docker Compose i deploy na https://spnft.me
 
-Izmjena klijenta radi za podatke pravnog lica i dodavanje novih fizičkih lica. Postojeća fizička lica
-se još ne mogu mijenjati kroz formu.
-
-Sljedeće: izmjena procjene, admin panel (sada je samo statični izgled), tabela raspodjele po nivoima
-na izloženosti, izvještaji za štampu, fizička lica kao samostalni klijenti, unit testovi, Docker Compose
-i deploy.
+Sljedeće: izmjena procjene, dodavanje i izmjena korisnika u admin panelu, tabela raspodjele po nivoima
+na izloženosti, izvještaji za štampu, fizička lica kao samostalni klijenti, unit testovi.
 
 Endpointi koje frontend ne koristi, a nisu bili ograničeni na firmu (npr. pretrage fizičkih lica,
 procjene po korisniku i po nivou rizika), privremeno su isključeni.
