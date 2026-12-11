@@ -7,6 +7,7 @@ import {FizickoLice} from '../../core/klijent/fizicko-lice';
 import {forkJoin, Observable} from 'rxjs';
 import {AuthService} from '../../core/auth/auth-service';
 import {toSignal} from '@angular/core/rxjs-interop';
+import {SifreService} from '../../core/sifre/sifre';
 
 @Component({
   selector: 'app-klijent-forma',
@@ -21,6 +22,9 @@ export class KlijentForma implements OnInit {
   private fizickoLiceService = inject(FizickoLice)
   private authService = inject(AuthService);
   bannerInfo=toSignal(this.authService.getBannerInfo());
+
+  private sifreService = inject(SifreService);
+  listaSifri = toSignal(this.sifreService.getAll(), {initialValue: []}); //da ako se dugo ceka za listu da ne izbaci gresku
 
   statusi = STATUSI_FIZICKOG_LICA;
 

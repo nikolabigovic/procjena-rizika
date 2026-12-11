@@ -2,6 +2,8 @@ import {Component, inject, signal} from '@angular/core';
 import {AuthService} from '../../core/auth/auth-service';
 import {Router, RouterLink} from '@angular/router';
 import {FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators} from '@angular/forms';
+import {toSignal} from '@angular/core/rxjs-interop';
+import {SifreService} from '../../core/sifre/sifre';
 
 @Component({
   imports: [ReactiveFormsModule, RouterLink],
@@ -13,6 +15,9 @@ export class Registracija {
 
   private authService = inject(AuthService);
   private router= inject(Router);
+  private sifreService = inject(SifreService);
+  listaSifri= toSignal(this.sifreService.getAll(), {initialValue:[]});
+
 
   greska = signal<string | null>(null)
 

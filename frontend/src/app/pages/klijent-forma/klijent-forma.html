@@ -5,7 +5,13 @@
       <label class="field">Naziv<input type="text" formControlName="naziv"></label>
       <label class="field">PIB<input type="text" formControlName="pib"></label>
       <label class="field">Sjedište<input type="text" formControlName="sjediste"></label>
-      <label class="field">Šifra djelatnosti<input type="text" formControlName="sifraDjelatnosti"></label>
+      <label class="field">Šifra djelatnosti<input type="text" list="listaSifri" formControlName="sifraDjelatnosti" placeholder="pretrazite po sifri ili po nazivu"></label>
+      <datalist id="listaSifri">
+        @for (s of listaSifri(); track s.sifra){
+        <option [value]="s.sifra">{{s.naziv}}</option>
+
+        }
+      </datalist>
       <label class="field">Datum osnivanja<input type="date" formControlName="datumOsnivanjaFirme"></label>
       <label class="field">Datum uspostavljanja poslovnog odnosa<input type="date" formControlName="datumUPO"></label>
       <label class="field">Telefon<input type="text" formControlName="telefon"></label>

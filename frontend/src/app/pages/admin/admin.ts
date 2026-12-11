@@ -5,6 +5,8 @@ import {switchMap} from 'rxjs';
 import {FormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
 import {RouterLink} from '@angular/router';
 import {RegisterFirmaRequest} from '../../core/auth/auth.models';
+import {SifreService} from '../../core/sifre/sifre';
+import {toSignal} from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-admin',
@@ -14,6 +16,8 @@ import {RegisterFirmaRequest} from '../../core/auth/auth.models';
 export class Admin  implements OnInit {
   private korisnikService= inject(KorisnikService);
   private forma = inject(FormBuilder);
+  private sifreService = inject(SifreService);
+  listaSifri= toSignal(this.sifreService.getAll(), {initialValue: []});
 
   korisnici = signal<Korisnik[]>([]);
   greska = signal<string | null>(null);
