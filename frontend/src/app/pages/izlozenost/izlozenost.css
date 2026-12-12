@@ -1,0 +1,49 @@
+.nivo {
+  height: 34px;
+  padding: 0 16px;
+  border-radius: 17px;
+  font-size: 14px;
+}
+
+/* ---- Kartice sa brojkama ---- */
+.ikona {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 8px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.plava { background: #e8eaf6; color: #283593; }
+.zelena { background: #e3f4e5; color: #1b5e20; }
+.siva { background: #eeeef1; color: #5f6368; }
+.crvena { background: #fddede; color: #a31515; }
+.zuta { background: #fff1c2; color: #664a00; }
+
+/* ---- Raspodjela ---- */
+.naslov {
+  padding: 20px 16px 8px;
+}
+.sirok {
+  width: 40%;
+}
+.udio {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.udio .meter {
+  flex: 1;
+  width: auto;
+  background: #eeeef1;
+}
+/* Boja dolazi iz klasa s1–s5 u styles.css, iste su kao na skali */
+.udio .meter i {
+  background: var(--boja);
+  border-radius: 4px;
+}
+tbody tr:last-child td {
+  border-bottom: 0;
+}
