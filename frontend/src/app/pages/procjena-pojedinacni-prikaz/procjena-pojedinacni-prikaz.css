@@ -1,31 +1,132 @@
-/* Osnovni podaci procjene: mreža natpis + vrijednost */
+small {
+  font-size: 12px;
+  font-weight: 500;
+  color: #5f6368;
+}
+
+/* ---- Zaglavlje ---- */
+.klijent {
+  font-size: 22px;
+}
+.nivo {
+  height: 34px;
+  padding: 0 16px;
+  border-radius: 17px;
+  font-size: 14px;
+}
+
+/* ---- Ukupni rizik i skala 0–125 ---- */
+.rizik {
+  display: flex;
+  align-items: center;
+  gap: 16px 40px;
+  flex-wrap: wrap;
+}
+.ukupno {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: #5f6368;
+}
+.ukupno b {
+  font-size: 40px;
+  line-height: 1.1;
+  font-weight: 500;
+  color: #1c1b1f;
+}
+.skala {
+  flex: 1 1 280px;
+  position: relative;
+  display: flex;
+  gap: 2px;
+  padding: 10px 0 22px;
+}
+/* flex-grow dolazi iz HTML-a, po širini opsega */
+.opseg {
+  flex-basis: 0;
+  position: relative;
+  height: 12px;
+}
+/* Gornja granica opsega, ispod desne ivice */
+.opseg small {
+  position: absolute;
+  right: 0;
+  top: 18px;
+  transform: translateX(50%);
+}
+.opseg:nth-of-type(5) small {
+  transform: none;
+}
+.s1 { background: #8fcf97; border-radius: 6px 0 0 6px; }
+.s2 { background: #c6dc76; }
+.s3 { background: #ffd54f; }
+.s4 { background: #ffa566; }
+.s5 { background: #ee7f7f; border-radius: 0 6px 6px 0; }
+.oznaka {
+  position: absolute;
+  top: 4px;
+  width: 4px;
+  height: 24px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: #1c1b1f;
+  box-shadow: 0 0 0 2px #fff;
+}
+.upozorenje {
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: #fddede;
+  color: #8b0f0f;
+  font-size: 14px;
+}
+
+/* ---- Prijetnja × Ranjivost × Posljedica ---- */
+.formula {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #5f6368;
+}
+.formula div {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: #f5f5f7;
+}
+.formula b {
+  font-size: 20px;
+  font-weight: 500;
+  color: #1c1b1f;
+}
+@media (max-width: 640px) {
+  .formula {
+    gap: 6px;
+  }
+  .formula div {
+    padding: 10px;
+  }
+}
+
+/* ---- Osnovni podaci: natpis + vrijednost ---- */
 .meta {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 16px;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
 }
 .meta div {
   display: flex;
   flex-direction: column;
   gap: 4px;
 }
-.meta small {
-  font-size: 12px;
-  font-weight: 500;
-  color: #5f6368;
-}
 .meta span {
   font-size: 15px;
-}
-
-/* Uske kolone u tabeli ocjena */
-.rb {
-  width: 48px;
-  color: #5f6368;
-}
-.oc {
-  width: 100px;
-  text-align: center;
 }
 
 /* Obrazloženje: čuva redove kako ih je korisnik unio */
@@ -34,4 +135,23 @@
   font-size: 14px;
   line-height: 1.6;
   white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+/* ---- Ocjene ---- */
+.ind {
+  flex-wrap: nowrap;
+}
+.ind .t {
+  flex: 1;
+}
+.ocjena {
+  justify-content: center;
+  width: 40px;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+.prazno {
+  padding: 0 24px 20px;
 }

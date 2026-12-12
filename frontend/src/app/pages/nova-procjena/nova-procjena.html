@@ -1,24 +1,30 @@
-<form [formGroup]="form">
-  <section class="card p">
+<form [formGroup]="form" (change)="ocistiGresku()">
+  <section class="card p" id="klijent">
     <h2>Klijent</h2>
     <label class="field">Odaberite klijenta
-      <select formControlName="klijentPravnoLiceId">
-        <option [ngValue]="null" disabled> izaberite klijenta</option>
-        @for (k of klijenti(); track k.id){
-        <option [ngValue]="k.id">{{k.naziv}} - PIB {{k.pib}}</option>
-        }
-      </select>
+      <input #klijent type="text" list="listaKlijenata" autocomplete="off"
+             placeholder="Pretražite po nazivu ili PIB-u" (input)="izaberiKlijenta(klijent.value)">
     </label>
-    @if (greska()) { <p>{{ greska() }}</p> }
+    <datalist id="listaKlijenata">
+      @for (k of klijenti(); track k.id) {
+      <option [value]="opisKlijenta(k)"></option>
+      }
+    </datalist>
   </section>
-  <section class="card p">
-    <h2>Automatski rizik</h2>
-    <label class="chk">
-      <input type="checkbox" formControlName="automatskiRizik" (change)="postaviSveNa5()">
-      Ručno postavi visok rizik
-    </label>
 
-    @if (form.controls.automatskiRizik.value==true) {
+  <section class="card p" id="obrazlozenje">
+    <div>
+      <h2>Automatski rizik i obrazloženje</h2>
+      <label class="chk">
+        <input type="checkbox" formControlName="automatskiRizik" (change)="promijeniAutomatskiRizik()">
+        Ručno postavi visok rizik
+      </label>
+      @if (form.controls.automatskiRizik.value) {
+      <p class="note">Svi indikatori su postavljeni na 5. Obrazloženje je obavezno.</p>
+      }
+    </div>
+
+    @if (form.controls.automatskiRizik.value) {
     <label class="field">Ponuđeni razlozi
       <select #razlog (change)="izaberiRazlog(razlog.value)">
         <option value="" disabled selected>Izaberite razlog</option>
@@ -31,41 +37,67 @@
     }
 
     <label class="field">Obrazloženje
-      <textarea formControlName="obrazlozenje" rows="4"></textarea>
+      <textarea formControlName="obrazlozenje" rows="3"></textarea>
     </label>
   </section>
-  <div class="hd" style="justify-content: flex-end">
-    <button class="btn o" type="button" (click)="postaviSveNa1()">Postavi sve na 1</button>
-  </div>
-    <div>
-      @for (g of grupe(); track g.id) {
-      <section class="card p">
-        <div class="gh"><div class="num">{{ $index + 1 }}</div><h2>{{ g.naziv }}</h2></div>
 
-        @for (ind of indikatori(); track ind.id; let i = $index) {
-        @if (ind.grupaFaktoraRizikaId === g.id) {
-        <div class="ind">
-          <span class="t">{{ ind.naziv }}</span>
+  <section class="card grupe">
+    <div class="hd zaglavlje">
+      <div>
+        <h2>Indikatori rizika</h2>
+        <p class="note">Ocjena 1 je najniži rizik, a 5 najviši.</p>
+      </div>
+      <button class="btn o" type="button" (click)="postaviSve(1)">Postavi sve na 1</button>
+    </div>
+
+    @for (g of grupe(); track g.id; let rb = $index) {
+    @let otvorena = otvorenaGrupa() === g.id;
+    @let gotova = g.ocijenjeno === g.stavke.length;
+    <div class="grupa" [id]="'grupa-' + g.id">
+      <button class="gh" type="button" [class.otvorena]="otvorena" [attr.aria-expanded]="otvorena"
+              [attr.aria-controls]="otvorena ? 'sadrzaj-' + g.id : null" (click)="otvoriZatvori(g.id)">
+        <span class="num" [class.gotova]="gotova">{{ gotova ? '✓' : rb + 1 }}</span>
+        <span class="naziv">{{ g.naziv }}</span>
+
+        <span class="broj" [class.fali]="prikaziNeocijenjene() && !gotova">{{ g.ocijenjeno }} / {{ g.stavke.length }}</span>
+        <svg class="ic strelica" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
+      </button>
+
+      @if (otvorena) {
+      <div class="sadrzaj" [id]="'sadrzaj-' + g.id">
+        @for (s of g.stavke; track s.ind.id) {
+        <div class="ind" role="radiogroup" [id]="'indikator-' + s.i" [attr.aria-labelledby]="'naziv-' + s.i"
+             [class.fali]="prikaziNeocijenjene() && form.controls.ocjene.at(s.i).value === null">
+          <span class="t" [id]="'naziv-' + s.i">{{ s.ind.naziv }}</span>
           <div class="sc">
             @for (o of [1, 2, 3, 4, 5]; track o) {
-            <label><input type="radio" [formControl]="form.controls.ocjene.at(i)" [name]="'ocjena' + i" [value]="o"><span>{{ o }}</span></label>
+            <label><input type="radio" [formControl]="form.controls.ocjene.at(s.i)" [name]="'ocjena' + s.i" [value]="o"><span class="o{{ o }}">{{ o }}</span></label>
             }
           </div>
         </div>
         }
-        }
-      </section>
+        <div class="hd dno">
+          <button class="act" type="button" (click)="postaviGrupu(g.stavke, 1)">Cijela grupa na 1</button>
+          @if (grupe()[rb + 1]; as sljedeca) {
+          <button class="btn o" type="button" (click)="otvoriGrupu(sljedeca.id)">Dalje: {{ sljedeca.naziv }}</button>
+          }
+        </div>
+      </div>
       }
     </div>
-  <div class="hd" style="justify-content: flex-end">
-      <button class="btn" type="button" (click)="save()" [disabled]="form.invalid || salje()">Izračunaj i sačuvaj</button>
+    }
+  </section>
+
+  <!-- Ostaje zalijepljeno za dno ekrana dok se skroluje -->
+  <div class="card traka">
+    <div class="napredak">
+      <span>Ocijenjeno <b>{{ ocijenjeno() }}</b> od {{ ukupno() }}</span>
+      <div class="meter"><i [style.width.%]="ukupno() ? (ocijenjeno() / ukupno()) * 100 : 0"></i></div>
+    </div>
+    <p class="greska" role="alert">{{ greska() }}</p>
+    <button class="btn" type="button" (click)="save()" [disabled]="!ukupno() || salje()">Izračunaj i sačuvaj</button>
   </div>
 </form>
-
-<!-- privremena provjera, brise kasnije -->
-<p>Izabran id: {{ form.controls.klijentPravnoLiceId.value }}</p>
-<p>Ocijenjeno: {{ form.controls.ocjene.value }}</p>
-<p>Forma validna: {{ form.valid }}</p>
 
 @if (rezultat(); as r) {
 <section class="card p">

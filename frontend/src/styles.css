@@ -150,6 +150,15 @@ body {
   gap: 24px;
   min-width: 0;
 }
+/* Prazan element routera inače pravi dupli razmak na vrhu stranice. */
+.content > router-outlet {
+  display: none;
+}
+.content form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
 
 /* ---- Kartice ---- */
 .card {
@@ -206,6 +215,10 @@ body {
 }
 .btn:hover {
   background: #303f9f;
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 .btn.o {
   background: #fff;
@@ -264,8 +277,19 @@ body {
   background: #fff;
   box-sizing: border-box;
 }
+.field textarea {
+  border: 1px solid #79747e;
+  border-radius: 4px;
+  padding: 12px 14px;
+  font: 400 15px/1.5 Roboto, sans-serif;
+  color: #1c1b1f;
+  background: #fff;
+  box-sizing: border-box;
+  resize: vertical;
+}
 .field input:focus,
-.field select:focus {
+.field select:focus,
+.field textarea:focus {
   outline: 2px solid #3f51b5;
   border-color: #3f51b5;
 }
@@ -423,4 +447,127 @@ body {
   height: 8px;
   border-radius: 4px;
   background: #3f51b5;
+}
+
+/* ---- Grupe indikatora (harmonika): nova procjena i pregled procjene ---- */
+.grupe {
+  overflow: visible; /* .card sakriva višak, a to bi pokvarilo sticky zaglavlje grupe */
+}
+.zaglavlje {
+  padding: 20px 24px;
+}
+.zaglavlje .note {
+  margin-top: 4px;
+}
+.grupa {
+  border-top: 1px solid #e0e0e0;
+}
+.gh {
+  width: 100%;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 24px;
+  border: 0;
+  background: #fff;
+  color: inherit;
+  font: 500 15px Roboto, system-ui, sans-serif;
+  text-align: left;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+.gh:hover {
+  background: #f7f7fb;
+}
+.gh:focus-visible {
+  outline: 2px solid #3f51b5;
+  outline-offset: -2px;
+}
+/* Zaglavlje otvorene grupe ostaje vidljivo dok se prolazi kroz njene indikatore */
+.gh.otvorena {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #f3f4fb;
+}
+.grupa:last-child .gh:not(.otvorena) {
+  border-radius: 0 0 12px 12px;
+}
+.naziv {
+  flex: 1;
+  min-width: 0;
+}
+.num {
+  width: 28px;
+  height: 28px;
+  border-radius: 14px;
+  background: #e8eaf6;
+  color: #283593;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.num.gotova {
+  background: #e3f4e5;
+  color: #1b5e20;
+}
+.broj {
+  min-width: 52px;
+  text-align: right;
+  font-size: 13px;
+  color: #5f6368;
+  font-variant-numeric: tabular-nums;
+}
+.broj.fali {
+  color: #a31515;
+}
+.strelica {
+  color: #5f6368;
+  transition: transform 0.2s;
+}
+.otvorena .strelica {
+  transform: rotate(180deg);
+}
+
+/* ---- Jedan indikator: naziv lijevo, ocjena desno ---- */
+.ind {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+  padding: 8px 24px;
+  border-top: 1px solid #eee;
+  scroll-margin-top: 72px; /* da ga sticky zaglavlje ne prekrije pri skrolovanju */
+}
+.ind.fali {
+  background: #fff5f5;
+}
+.ind .t {
+  font-size: 14px;
+  flex: 1 1 240px;
+}
+/* Na telefonu oznaka i broj idu u drugi red, da ne prekriju naziv grupe */
+@media (max-width: 640px) {
+  .gh {
+    flex-wrap: wrap;
+    gap: 6px 12px;
+  }
+  .naziv {
+    flex-basis: calc(100% - 80px);
+  }
+  .gh .chip,
+  .gh .broj {
+    order: 1;
+  }
+  .gh .chip {
+    margin-left: 40px;
+  }
+  .gh .broj {
+    margin-left: auto;
+  }
 }

@@ -1,53 +1,23 @@
 .card.p {
   gap: 16px;
 }
-.field select {
+.field select,
+#klijent .field input {
   max-width: 480px;
 }
-.gh {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-.num {
-  width: 28px;
-  height: 28px;
-  border-radius: 14px;
-  background: #e8eaf6;
-  color: #283593;
-  font-size: 13px;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.w {
-  margin-left: auto;
-  font-size: 12px;
-  color: #5f6368;
-}
-/* Jedan indikator: naziv lijevo, skala 1–5 desno */
-.ind {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
-  padding: 12px 0;
-  border-top: 1px solid #eee;
-}
-.ind .t {
-  font-size: 14px;
-  flex: 1 1 280px;
-}
+
+/* ---- Skala 1–5 (stil samih grupa je u styles.css) ---- */
 .sc {
   display: flex;
-  gap: 6px;
+  border: 1px solid #c4c4cc;
+  border-radius: 8px;
+  background: #fff;
 }
 .sc label {
   position: relative;
-  display: block;
+}
+.sc label + label {
+  border-left: 1px solid #e0e0e0;
 }
 .sc input {
   position: absolute;
@@ -62,22 +32,67 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
-  border: 1px solid #79747e;
-  border-radius: 22px;
+  width: 40px;
+  height: 34px;
+  border-radius: 7px;
   font-size: 14px;
-  font-weight: 500;
-  box-sizing: border-box;
+  color: #5f6368;
 }
+.sc input:hover + span {
+  background: #f0f0f5;
+}
+/* Iste boje kao čipovi nivoa rizika, da se povišene ocjene odmah uoče */
 .sc input:checked + span {
-  background: #3f51b5;
-  border-color: #3f51b5;
-  color: #fff;
+  font-weight: 700;
 }
+.sc input:checked + .o1 { background: #c3e6c7; color: #1b5e20; }
+.sc input:checked + .o2 { background: #dceba6; color: #35560a; }
+.sc input:checked + .o3 { background: #ffe082; color: #664a00; }
+.sc input:checked + .o4 { background: #ffc299; color: #8a3b00; }
+.sc input:checked + .o5 { background: #f8b4b4; color: #8b0f0f; }
 .sc input:focus-visible + span {
   outline: 2px solid #1a237e;
-  outline-offset: 2px;
+  outline-offset: 1px;
+}
+/* Na telefonu veća polja za prst */
+@media (pointer: coarse) {
+  .sc span {
+    width: 48px;
+    height: 44px;
+  }
+}
+.dno {
+  padding: 16px 24px;
+  border-top: 1px solid #eee;
+}
+
+/* ---- Donja traka: napredak, greška i čuvanje ---- */
+.traka {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 12px 24px;
+  flex-wrap: wrap;
+  padding: 12px 24px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.22);
+}
+.napredak {
+  display: flex;
+  align-items: center;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+.napredak i {
+  transition: width 0.2s;
+}
+.greska {
+  flex: 1;
+  margin: 0;
+  font-size: 14px;
+  color: #a31515;
 }
 .rez {
   display: flex;
