@@ -1,31 +1,75 @@
-/* Osnovni podaci procjene: mreža natpis + vrijednost */
+small {
+  font-size: 12px;
+  font-weight: 500;
+  color: #5f6368;
+}
+
+/* ---- Zaglavlje ---- */
+.klijent {
+  font-size: 22px;
+}
+.nivo {
+  height: 34px;
+  padding: 0 16px;
+  border-radius: 17px;
+  font-size: 14px;
+}
+
+.upozorenje {
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: #fddede;
+  color: #8b0f0f;
+  font-size: 14px;
+}
+
+/* ---- Prijetnja × Ranjivost × Posljedica ---- */
+.formula {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #5f6368;
+}
+.formula div {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: #f5f5f7;
+}
+.formula b {
+  font-size: 20px;
+  font-weight: 500;
+  color: #1c1b1f;
+}
+@media (max-width: 640px) {
+  .formula {
+    gap: 6px;
+  }
+  .formula div {
+    padding: 10px;
+  }
+}
+
+/* ---- Osnovni podaci: natpis + vrijednost ---- */
 .meta {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 16px;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
 }
 .meta div {
   display: flex;
   flex-direction: column;
   gap: 4px;
 }
-.meta small {
-  font-size: 12px;
-  font-weight: 500;
-  color: #5f6368;
-}
 .meta span {
   font-size: 15px;
-}
-
-/* Uske kolone u tabeli ocjena */
-.rb {
-  width: 48px;
-  color: #5f6368;
-}
-.oc {
-  width: 100px;
-  text-align: center;
 }
 
 /* Obrazloženje: čuva redove kako ih je korisnik unio */
@@ -34,4 +78,23 @@
   font-size: 14px;
   line-height: 1.6;
   white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+/* ---- Ocjene ---- */
+.ind {
+  flex-wrap: nowrap;
+}
+.ind .t {
+  flex: 1;
+}
+.ocjena {
+  justify-content: center;
+  width: 40px;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+.prazno {
+  padding: 0 24px 20px;
 }

@@ -93,10 +93,15 @@ public class KlijentFizickoLiceService {
         if (provjeraVlasnistvaService.nadjiSvog(postojeci.getPravnoLice().getFirma().getId())) {
             mapper.updateEntity(postojeci,kflRequestDto);
             if(kflRequestDto.getStatusId()!=null){
-                postojeci.setStatus(statusFizickogLicaRepository.findById(kflRequestDto.getStatusId()).orElseThrow());
+                    postojeci.setStatus(statusFizickogLicaRepository.findById(kflRequestDto.getStatusId()).orElseThrow());
             }
             if (kflRequestDto.getPravnoLiceId()!=null){
-                postojeci.setPravnoLice(klijentPravnoLiceRepository.findById(kflRequestDto.getPravnoLiceId()).orElseThrow());
+                KlijentPravnoLice kpl= klijentPravnoLiceRepository.findById(kflRequestDto.getPravnoLiceId()).orElseThrow();
+                if(provjeraVlasnistvaService.nadjiSvog(kpl.getFirma().getId())) { // ovo provjerava da li ga pripajam firmi kojoj treba
+
+                postojeci.setPravnoLice(kpl);
+                }
+                else throw new ProvjeraVlasnistvaException("Ovo fizicko lice ne pripada vasoj firmi!");
             }
             repository.save(postojeci);
             return mapper.toResponse(postojeci);

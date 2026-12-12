@@ -1,13 +1,43 @@
+<div>
+  <a class="act" routerLink="/istorija">← Nazad na istoriju</a>
+</div>
+
 @if (greska()) {
   <p class="note">{{ greska() }}</p>
 }
 
 @if (procjena(); as p) {
-  <!-- 1. Zaglavlje: klijent, nivo rizika i osnovni podaci -->
-  <div class="card p">
+  <!-- 1. Klijent, ukupni rizik i osnovni podaci -->
+  <section class="card p">
     <div class="hd">
-      <h2>{{ p.klijentPravnoLiceNaziv }}</h2>
-      <span class="chip c{{ p.nivoRizikaId }}">{{ p.nivoRizikaNaziv }}</span>
+      <h2 class="klijent">{{ p.klijentPravnoLiceNaziv }}</h2>
+      <span class="chip nivo c{{ p.nivoRizikaId }}">{{ p.nivoRizikaNaziv }}</span>
+    </div>
+
+    <div class="rizik">
+      <div class="ukupno">
+        <small>Ukupni rizik</small>
+        <span><b>{{ p.ukupniRizik | number: '1.2-2' }}</b> / {{ maxRizik }}</span>
+      </div>
+
+      <div class="skala" aria-hidden="true">
+        @for (o of opsezi; track o.nivo) {
+          <div class="opseg s{{ o.nivo }}" [style.flex-grow]="o.do - o.od"><small>{{ o.do }}</small></div>
+        }
+        <i class="oznaka" [style.left.%]="(p.ukupniRizik / maxRizik) * 100"></i>
+      </div>
+    </div>
+
+    @if (p.automatskiRizik) {
+      <p class="upozorenje">Nivo rizika je postavljen automatski na visok, bez obzira na ukupni rizik. Prijetnja je postavljena na 5.</p>
+    }
+
+    <div class="formula">
+      <div><small>Prijetnja</small><b>{{ p.prijetnja | number: '1.2-2' }}</b></div>
+      <span>×</span>
+      <div><small>Ranjivost</small><b>{{ p.ranjivost | number: '1.2-2' }}</b></div>
+      <span>×</span>
+      <div><small>Posljedica</small><b>{{ p.posljedica | number: '1.2-2' }}</b></div>
     </div>
 
     <div class="meta">
@@ -28,58 +58,48 @@
         <span>{{ p.automatskiRizik ? 'Automatski rizik' : 'Izračunat iz ocjena' }}</span>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- 2. Rezultati -->
-  <div class="kpis">
-    <div class="kpi raised">
-      <small>Prijetnja</small>
-      <b>{{ p.prijetnja | number: '1.2-2' }}</b>
-    </div>
-    <div class="kpi raised">
-      <small>Ranjivost</small>
-      <b>{{ p.ranjivost | number: '1.2-2' }}</b>
-    </div>
-    <div class="kpi raised">
-      <small>Posljedica</small>
-      <b>{{ p.posljedica | number: '1.2-2' }}</b>
-    </div>
-    <div class="kpi raised">
-      <small>Ukupni rizik</small>
-      <b>{{ p.ukupniRizik | number: '1.2-2' }}</b>
-    </div>
-  </div>
-
-  <!-- 3. Ocjene po indikatorima -->
-  <div class="card">
-    <h2 class="h">Ocjene po indikatorima rizika</h2>
-    <div class="scroll">
-      <table class="tbl">
-        <thead>
-          <tr><th class="rb">#</th><th>Indikator rizika</th><th class="oc">Ocjena</th></tr>
-        </thead>
-        <tbody>
-          @for (o of p.ocjene; track o.id; let i = $index) {
-            <tr>
-              <td class="rb">{{ i + 1 }}</td>
-              <td>{{ o.indikatorRizikaNaziv }}</td>
-              <td class="oc">{{ o.ocjena }}</td>
-            </tr>
-          } @empty {
-            <tr><td colspan="3" class="empty">Nema ocjena za ovu procjenu.</td></tr>
-          }
-        </tbody>
-      </table>
-    </div>
-  </div>
-
-  <!-- 4. Obrazloženje -->
-  <div class="card p">
+  <!-- 2. Obrazloženje -->
+  <section class="card p">
     <h2>Obrazloženje</h2>
     <p class="obr">{{ p.obrazlozenje || 'Nije uneseno obrazloženje.' }}</p>
-  </div>
+  </section>
 
-  <div>
-    <a class="btn o" routerLink="/istorija">Nazad na istoriju</a>
-  </div>
+  <!-- 3. Ocjene po grupama -->
+  <section class="card grupe">
+    <div class="zaglavlje">
+      <h2>Ocjene po indikatorima rizika</h2>
+      <p class="note">Kliknite na grupu da vidite ocjene. Najviše ocjene su prve.</p>
+    </div>
+
+    @for (g of grupe(); track g.id; let rb = $index) {
+      @let otvorena = otvorenaGrupa() === g.id;
+      <div class="grupa">
+        <button class="gh" type="button" [class.otvorena]="otvorena" [attr.aria-expanded]="otvorena"
+                [attr.aria-controls]="otvorena ? 'sadrzaj-' + g.id : null" (click)="otvoriZatvori(g.id)">
+          <span class="num">{{ rb + 1 }}</span>
+          <span class="naziv">{{ g.naziv }}</span>
+          @if (g.visoke) {
+            <span class="chip c4">Ocjena 4–5: {{ g.visoke }}</span>
+          }
+          <span class="broj">Prosjek {{ g.prosjek | number: '1.2-2' }}</span>
+          <svg class="ic strelica" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
+        </button>
+
+        @if (otvorena) {
+          <div [id]="'sadrzaj-' + g.id">
+            @for (o of g.ocjene; track o.id) {
+              <div class="ind">
+                <span class="t">{{ o.indikatorRizikaNaziv }}</span>
+                <span class="chip ocjena c{{ o.ocjena }}">{{ o.ocjena }}</span>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    } @empty {
+      <p class="note prazno">Nema ocjena za ovu procjenu.</p>
+    }
+  </section>
 }

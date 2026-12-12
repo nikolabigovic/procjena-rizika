@@ -36,8 +36,12 @@
           <td>{{ k.sifraDjelatnosti }}</td>
           <td><span class="chip c{{k.nivoRizikaId}}">{{k.nivoRizikaNaziv}}</span></td>
           <td>{{k.datumNaredneProcjene | date:'dd.MM.yyyy'}}</td>
-          <td><a class="act" routerLink="/klijenti/{{k.id}}/edit">Uredi</a></td>
-          <td><a class="act" routerLink="/klijenti/{{k.id}}/procjene">Prikazi procjene</a></td>
+          <td>
+            <div class="akcije">
+              <a class="btn o sm" routerLink="/klijenti/{{k.id}}/procjene"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></svg>Procjene</a>
+              <a class="btn o sm" routerLink="/klijenti/{{k.id}}/edit"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>Uredi</a>
+            </div>
+          </td>
         </tr>
         } @empty {
         <tr><td colspan="6">Nema klijenata.</td></tr>

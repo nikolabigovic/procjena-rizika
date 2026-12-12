@@ -1,6 +1,9 @@
 <form [formGroup]="form" (ngSubmit) = "sacuvaj()">
   <section class="card p">
-    <h2>Pravno lice</h2>
+    <div class="hd">
+      <h2>Pravno lice</h2>
+      <a class="btn o" href="https://irms.tax.gov.me/public/search-register/business-entities" target="_blank" rel="noopener">Provjeri na IRMS-u</a>
+    </div>
     <div class="grid2">
       <label class="field">Naziv<input type="text" formControlName="naziv"></label>
       <label class="field">PIB<input type="text" formControlName="pib"></label>
@@ -51,7 +54,7 @@
             </select>
           </label>
         </div>
-        <label class="chk"><input type="checkbox" formControlName="isPel"> Politički eksponirano lice (PEP)</label>
+        <label class="chk"><input type="checkbox" formControlName="isPel"> Politički eksponirano lice (PEL)</label>
       </div>
       } @empty {
       <p class="note">Nema dodatih lica. Bez stvarnog vlasnika procjena će automatski biti visok rizik.</p>

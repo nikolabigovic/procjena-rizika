@@ -20,6 +20,8 @@ export class Istorija implements OnInit {
   procjene = signal<ProcjenaRizikaResponse[]>([]);
   greska=signal<string | null>(null);
 
+
+
   ngOnInit(){
 
     if(this.route.snapshot.params['id']){  //ako u url nema id parametra prikazuje istoriju svih procjena, tj strainca istorija, a ako ima daje istoriju samo tog klijenta :DD
@@ -36,6 +38,13 @@ export class Istorija implements OnInit {
 
       }
 
+  // Isto pravilo kao na backendu: procjena se moze izbrisati samo u prvih 7 dana.
+  mozeBrisati(p: ProcjenaRizikaResponse): boolean {
+    const rok = new Date(p.datumProcjene);
+    rok.setDate(rok.getDate() + 7);
+    return new Date() <= rok;
+  }
+
   obrisi(id:number){
        if(confirm("Da li ste sigurni da zelite da izbriste procjenu?")){
          this.procjenaService.deleteById(id).subscribe({
@@ -45,4 +54,8 @@ export class Istorija implements OnInit {
       else window.location.reload();
 
 }
+
+
+
+
   }
