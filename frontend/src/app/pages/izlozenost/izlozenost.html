@@ -3,48 +3,76 @@
 }
 
 @if (podaci(); as p) {
-  <div class="kpis">
-    <div class="kpi raised">
-      <small>Prosječni ukupni rizik</small>
-      <b>{{ p.ukupanProsjecniRizik ?? '—' }}</b>
-      <span class="chip c{{ p.nivoRizikaId }}" style="align-self: flex-start">{{ p.nivoRizikaNaziv }}</span>
+  <!-- 1. Prosječni rizik na skali 0–125 -->
+  <section class="card p">
+    <div class="hd">
+      <h2>Prosječni ukupni rizik</h2>
+      <span class="chip nivo c{{ p.nivoRizikaId }}">{{ p.nivoRizikaNaziv }}</span>
     </div>
-    <div class="kpi raised">
-      <small>Broj klijenata</small>
+    <div class="rizik">
+      <div class="ukupno">
+        <span><b>{{ p.ukupanProsjecniRizik ?? '—' }}</b> / 125</span>
+      </div>
+      <div class="skala" aria-hidden="true">
+        <div class="opseg s1" style="flex-grow: 5"><small>5</small></div>
+        <div class="opseg s2" style="flex-grow: 15"><small>20</small></div>
+        <div class="opseg s3" style="flex-grow: 30"><small>50</small></div>
+        <div class="opseg s4" style="flex-grow: 45"><small>95</small></div>
+        <div class="opseg s5" style="flex-grow: 30"><small>125</small></div>
+        @if (p.ukupanProsjecniRizik !== null) {
+          <i class="oznaka" [style.left.%]="(p.ukupanProsjecniRizik / 125) * 100"></i>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Brojke -->
+  <div class="kpis"><a href="/klijenti">
+    <div class="kpi raised"  >
+      <span class="ikona plava" ><svg  class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg></span>
       <b>{{ p.brojKlijenataSaProcjenom + p.brojKlijenataBezProcjene }}</b>
+      <small>Ukupno klijenata</small>
     </div>
+  </a>
     <div class="kpi raised">
-      <small>Klijenti sa procjenom</small>
+      <span class="ikona zelena"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></span>
       <b>{{ p.brojKlijenataSaProcjenom }}</b>
+      <small>Sa procjenom</small>
     </div>
     <div class="kpi raised">
-      <small>Klijenti bez procjene</small>
+      <span class="ikona siva"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 13H5v-2h14v2z"/></svg></span>
       <b>{{ p.brojKlijenataBezProcjene }}</b>
+      <small>Bez procjene</small>
     </div>
     <div class="kpi raised">
-      <small>Visok i srednje visok rizik</small>
+      <span class="ikona crvena"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg></span>
       <b>{{ p.brojVisokoISrednjeVisokoRizicnih }}</b>
+      <small>Visok i srednje visok rizik</small>
     </div>
     <div class="kpi raised">
-      <small>Procjene koje ističu uskoro</small>
+      <span class="ikona zuta"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg></span>
       <b>{{ p.brojProcjenaKojeIsticu }}</b>
+      <small>Procjene koje ističu uskoro</small>
     </div>
   </div>
 }
 
 <!-- TODO: tabela raspodjele je placeholder (fiksni podaci) - povezati sa backendom kasnije -->
-<div class="card">
-  <h2 class="h">Raspodjela klijenata po nivou rizika (ovo je staticno i dalje)</h2>
+<section class="card">
+  <div class="hd naslov">
+    <h2>Raspodjela klijenata po nivou rizika</h2>
+    <span class="chip">Primjer, nisu stvarni podaci</span>
+  </div>
   <div class="scroll">
-    <table class="tbl" style="min-width: 720px">
-      <thead><tr><th>Nivo rizika</th><th>Opseg</th><th>Broj klijenata</th><th>Udio</th></tr></thead>
+    <table class="tbl">
+      <thead><tr><th>Nivo rizika</th><th>Opseg</th><th>Broj klijenata</th><th class="sirok">Udio</th></tr></thead>
       <tbody>
-        <tr><td><span class="chip c1">Niži rizik</span></td><td>1–5</td><td>1</td><td><div class="meter"><i style="width: 17%"></i></div></td></tr>
-        <tr><td><span class="chip c2">Srednje niži rizik</span></td><td>6–20</td><td>1</td><td><div class="meter"><i style="width: 17%"></i></div></td></tr>
-        <tr><td><span class="chip c3">Srednji rizik</span></td><td>21–50</td><td>2</td><td><div class="meter"><i style="width: 33%"></i></div></td></tr>
-        <tr><td><span class="chip c4">Srednje visok rizik</span></td><td>51–95</td><td>1</td><td><div class="meter"><i style="width: 17%"></i></div></td></tr>
-        <tr><td><span class="chip c5">Visok rizik</span></td><td>96–125</td><td>1</td><td><div class="meter"><i style="width: 17%"></i></div></td></tr>
+        <tr><td><span class="chip c1">Niži rizik</span></td><td>1–5</td><td>1</td><td><div class="udio"><div class="meter"><i class="s1" style="width: 17%"></i></div>17%</div></td></tr>
+        <tr><td><span class="chip c2">Srednje niži rizik</span></td><td>6–20</td><td>1</td><td><div class="udio"><div class="meter"><i class="s2" style="width: 17%"></i></div>17%</div></td></tr>
+        <tr><td><span class="chip c3">Srednji rizik</span></td><td>21–50</td><td>2</td><td><div class="udio"><div class="meter"><i class="s3" style="width: 33%"></i></div>33%</div></td></tr>
+        <tr><td><span class="chip c4">Srednje visok rizik</span></td><td>51–95</td><td>1</td><td><div class="udio"><div class="meter"><i class="s4" style="width: 17%"></i></div>17%</div></td></tr>
+        <tr><td><span class="chip c5">Visok rizik</span></td><td>96–125</td><td>1</td><td><div class="udio"><div class="meter"><i class="s5" style="width: 17%"></i></div>17%</div></td></tr>
       </tbody>
     </table>
   </div>
-</div>
+</section>

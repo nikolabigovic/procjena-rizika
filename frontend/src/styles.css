@@ -228,6 +228,31 @@ body {
 .btn.o:hover {
   background: #f3f4fb;
 }
+/* Mala dugmad u redovima tabele */
+.btn.sm {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 16px;
+  font-size: 13px;
+  gap: 6px;
+  white-space: nowrap;
+}
+.btn.sm .ic {
+  width: 16px;
+  height: 16px;
+}
+.btn.d {
+  color: #a31515;
+  border-color: #e8b4b4;
+}
+.btn.d:hover {
+  background: #fdf0f0;
+}
+.akcije {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
 .btn.lg {
   height: 44px;
   border-radius: 22px;
@@ -570,4 +595,68 @@ body {
   .gh .broj {
     margin-left: auto;
   }
+}
+
+/* ---- Ukupni rizik i skala 0–125: pregled procjene i izloženost ---- */
+.rizik {
+  display: flex;
+  align-items: center;
+  gap: 16px 40px;
+  flex-wrap: wrap;
+}
+.ukupno {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: #5f6368;
+}
+.ukupno small,
+.skala small {
+  font-size: 12px;
+  font-weight: 500;
+  color: #5f6368;
+}
+.ukupno b {
+  font-size: 40px;
+  line-height: 1.1;
+  font-weight: 500;
+  color: #1c1b1f;
+}
+.skala {
+  flex: 1 1 280px;
+  position: relative;
+  display: flex;
+  gap: 2px;
+  padding: 10px 0 22px;
+}
+/* flex-grow dolazi iz HTML-a, po širini opsega */
+.opseg {
+  flex-basis: 0;
+  position: relative;
+  height: 12px;
+}
+/* Gornja granica opsega, ispod desne ivice */
+.opseg small {
+  position: absolute;
+  right: 0;
+  top: 18px;
+  transform: translateX(50%);
+}
+.opseg:nth-of-type(5) small {
+  transform: none;
+}
+.s1 { --boja: #8fcf97; background: var(--boja); border-radius: 6px 0 0 6px; }
+.s2 { --boja: #c6dc76; background: var(--boja); }
+.s3 { --boja: #ffd54f; background: var(--boja); }
+.s4 { --boja: #ffa566; background: var(--boja); }
+.s5 { --boja: #ee7f7f; background: var(--boja); border-radius: 0 6px 6px 0; }
+.oznaka {
+  position: absolute;
+  top: 4px;
+  width: 4px;
+  height: 24px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: #1c1b1f;
+  box-shadow: 0 0 0 2px #fff;
 }
