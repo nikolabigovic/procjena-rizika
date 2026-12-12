@@ -1,12 +1,12 @@
 import { TestBed } from '@angular/core/testing';
-import { Sifre } from './sifre';
+import { SifreService } from './sifre';
 
 describe('Sifre', () => {
-  let service: Sifre;
+  let service: SifreService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(Sifre);
+    service = TestBed.inject(SifreService);
   });
 
   it('should be created', () => {
